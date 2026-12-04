@@ -4,19 +4,19 @@
   "keyId": "865e387993085274",
   "loaderApi": 1,
   "minLoaderRev": 2,
-  "version": "3.3.0-beta.6",
-  "built": "202610262049",
+  "version": "3.3.0-beta.7",
+  "built": "202612042213",
   "minDock": "3.0.0",
   "install": true,
   "auto": false,
   "files": [
     {
-      "name": "core-3.3.0-beta.6.bin",
+      "name": "core-3.3.0-beta.7.bin",
       "size": 867328,
-      "sha256": "7fd754888cac8fdeafc10d09469f88c3724dd69aac3b1cde884719d742e4bf0e"
+      "sha256": "2349722032a435206f3d8fc2a52eb02aa85ac3798f7fc150bd24190cf2a7b928"
     }
   ],
-  "notes": "Printer Bot 3.3.0-beta.6 is a prerelease with one fix for the print queue. A receipt that a printer took just as it was turned off (Windows reported it printed, and it prints when the printer is back) counts as waiting \"with the printer\". Printer Bot kept that count in memory only, so after Streamer.bot was closed and started again with the printer still off, the dock showed one receipt fewer than printed. Now the print queue keeps it, and a restart still counts it. Nothing was ever lost or printed twice. From 2.5.0 on, this version needs no new import. After the update, restart Streamer.bot once, as the dock asks: it runs two copies of the action's code, and the update reaches only one of them until it starts again.",
+  "notes": "Printer Bot 3.3.0-beta.7 is a prerelease with a birthday background and two small fixes. The dock shows Happy Birthday Uwoslab! with balloons, confetti and a cake until you switch off Birthday background, the last row of Advanced. When a picture lookup of a message (Imgur, Catbox, ImgBB) ran out of its 3 seconds, the Streamer.bot log could name a technical error instead of saying that no answer came in time; now it always says so. And a Brother VC-500W on Wi-Fi that dropped every connection while it printed made Printer Bot connect again at once, many times a second, which could use up the network ports of the PC for a few minutes; now it waits the usual 1.5 seconds between tries. From 2.5.0 on, this version needs no new import. After the update, restart Streamer.bot once, as the dock asks: it runs two copies of the action's code, and the update reaches only one of them until it starts again.",
   "successor": null,
   "revokeKeys": []
 }
