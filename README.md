@@ -21,7 +21,7 @@ To test without spending paper, set **Output** to *Preview only* (in the dock, o
 
 ## Features
 
-The newest release is **3.2.1**. Printer Bot 3.0.0 and newer update from the **Updates** card in the dock, with no new import ([Updating](UPDATING.md#update-from-the-dock)). Versions older than 3.0.0 are no longer supported: install 3.2.1 from the Updates card if it offers it, or [import it once](UPDATING.md#from-a-version-older-than-300). What changed in each version is in the [release notes](https://github.com/SassyTP/printer-bot/releases).
+The newest release is **3.3.0**. Printer Bot 3.0.0 and newer update from the **Updates** card in the dock, with no new import ([Updating](UPDATING.md#update-from-the-dock)). Versions older than 3.0.0 are no longer supported: install 3.3.0 from the Updates card if it offers it, or [import it once](UPDATING.md#from-a-version-older-than-300). What changed in each version is in the [release notes](https://github.com/SassyTP/printer-bot/releases).
 
 ### Printers and paper
 
@@ -110,7 +110,7 @@ The full list, with what each receipt shows, is in [What prints](PRINTER_OPERATI
 | **Updates** | Installs new versions from the dock, with no new import, and can go back to the previous one. Automatic updates and test versions stay off until you turn them on. |
 | **Printer care** | Warns when a printer looks like it can't take receipt commands, sends one test line when you ask, holds back a printer that is stuck so the others keep printing, and empties a print queue. |
 | **Sticker printer care** | Over Wi-Fi, shows when the VC-500W is asleep, out of tape or still holding a sticker, and keeps the stickers until it's ready. |
-| **Print queue** | From 3.3.0-beta.1 (a prerelease): a receipt that its printer can't take right now (off, unplugged, not found, held back, out of paper) waits on this PC and prints when the printer is back, in order, even after a restart. The dock lists what waits, and can discard it, move it to another printer or try again. From 3.3.0-beta.4 its size is yours to choose, from 0 MB (off) to 100 GB. |
+| **Print queue** | From 3.3.0: a receipt that its printer can't take right now (off, unplugged, not found, held back, out of paper) waits on this PC and prints when the printer is back, in order, even after a restart. The dock lists what waits, and can discard it, move it to another printer or try again. Its size is yours to choose, from 0 MB (off) to 100 GB. |
 | **Light on your PC** | Receipts are drawn in a hidden Microsoft Edge that runs at low priority and rests between receipts, so your stream comes first. |
 | **Private** | No telemetry or analytics. [Privacy](PRIVACY.md) lists every service Printer Bot contacts. |
 
@@ -154,7 +154,7 @@ Download this repository as a ZIP only if you [host your own dock](DOCK_SELECTIO
 | `import.sha256.txt` | the SHA-256 fingerprint of `import.txt`, for the optional check in [Troubleshooting](TROUBLESHOOTING.md#check-your-import-optional) |
 | `import.prerelease.txt`, `import.prerelease.sha256.txt` | the same two files for the prerelease (see [Prerelease versions](UPDATING.md#prerelease-versions)) |
 | `index.html`, `js/router.js`, `css/router.css`, `versions.json` | the launcher that asks the action for its version and opens the matching dock page, and the list of dock pages (with a hint about the newest program update and about versions that need a new import, which the launcher uses for the bar described in [A later change to the import](UPDATING.md#a-later-change-to-the-import)) |
-| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/` and `v/3.2.1/`), one folder for each version, with its own receipt layout, signature and `version.json` |
+| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/`, `v/3.2.1/`, `v/3.3.0-beta.1/`, `v/3.3.0-beta.4/`, `v/3.3.0-beta.7/` and `v/3.3.0/`), one folder for each version, with its own receipt layout, signature and `version.json` |
 | `core/api1/manifest.json`, `core/api1/manifest.json.sig`, `core/api1/core-<version>.bin` | program updates for the dock's **Update** button: a signed list that names the newest program, its signature and the program itself (served by the dock's host) |
 | `core/api1/prerelease/` | the same three files for the prerelease, which Printer Bot reads only when you switch **Try prerelease versions** on |
 | `vendor/streamerbot-client.js`, `vendor/LICENSE-streamerbot-client.txt` | Streamer.bot's own client library for the dock (MIT licence, notice included) |

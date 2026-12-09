@@ -4,19 +4,19 @@
   "keyId": "865e387993085274",
   "loaderApi": 1,
   "minLoaderRev": 2,
-  "version": "3.2.1",
-  "built": "202610220243",
+  "version": "3.3.0",
+  "built": "202612091653",
   "minDock": "3.0.0",
   "install": true,
   "auto": true,
   "files": [
     {
-      "name": "core-3.2.1.bin",
-      "size": 792576,
-      "sha256": "8aa3b28307884d2b7f47325cc4a5d86484bfc0cd99b2a89ff406f43a6abd582f"
+      "name": "core-3.3.0.bin",
+      "size": 867328,
+      "sha256": "2b2616d65a6f8c7ab34f11393bc86c306f6a1e2ecede5b912d8ba47f682d142c"
     }
   ],
-  "notes": "Printer Bot 3.2.1 lets test prints show real Twitch viewers. In the Test card a Twitch event has one Twitch name box: type a viewer's name, and the test prints their profile picture. Check beside the box tells you first whether the name is on Twitch and shows the picture, and after a test print the dock says whether the names it used were found. Names are looked up at decapi.me, as for every receipt. A Brother VC-500W printer also gets Maximum sticker length (mm): a High Roller sticker that would be longer is fitted to it, its pictures smaller first, then its message cut. From 2.5.0 on, this version needs no new import; an older Printer Bot needs one (see UPDATING.md on GitHub). After the update, press Reload dock; Streamer.bot needs no restart.",
+  "notes": "Printer Bot 3.3.0 brings the print queue: a receipt that its printer cannot take right now waits on this PC and prints when the printer is back, in the order the receipts came. The dock shows what waits for each printer, with Try again, Move and Discard, and Advanced has the size of the queue. On December 4th the dock wishes Uwoslab a happy birthday (Birthday background in Advanced switches it off). It also fixes a Brother VC-500W on Wi-Fi that was shown as not answering after it was back, and the log line of a picture lookup that ran out of time. From 2.5.0 on, this version needs no new import. After the update, restart Streamer.bot once, as the dock asks: it runs two copies of the action's code, and the update reaches only one of them until it starts again.",
   "successor": null,
   "revokeKeys": []
 }
