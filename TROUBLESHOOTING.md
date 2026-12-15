@@ -282,6 +282,8 @@ Check in this order:
 
 ### A printer fails with "port 9292 is used by another program"
 
+This section applies to 3.4.0-beta.1 and older. From 3.4.0-beta.2 the receipt browsers use no port, and this message does not appear.
+
 Each receipt browser after the first needs its own port on this PC (9292 to 9306 on a normal install). When another program already listens on a port, Printer Bot leaves that program alone. The printers of that browser fail, the other printers print, and the Streamer.bot log says `port 9292 is used by another program, so receipt browser 2 cannot start there`. Close the other program, or raise **Printers per browser** until Printer Bot needs fewer browsers.
 
 ### Printer Bot uses a lot of memory with many printers
