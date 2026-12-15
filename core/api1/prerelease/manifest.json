@@ -3,20 +3,20 @@
   "kind": "printer-bot-core",
   "keyId": "865e387993085274",
   "loaderApi": 1,
-  "minLoaderRev": 2,
-  "version": "3.3.0-beta.7",
-  "built": "202612042213",
+  "minLoaderRev": 4,
+  "version": "3.4.0-beta.1",
+  "built": "202612150116",
   "minDock": "3.0.0",
   "install": true,
   "auto": false,
   "files": [
     {
-      "name": "core-3.3.0-beta.7.bin",
-      "size": 867328,
-      "sha256": "2349722032a435206f3d8fc2a52eb02aa85ac3798f7fc150bd24190cf2a7b928"
+      "name": "core-3.4.0-beta.1.bin",
+      "size": 1127424,
+      "sha256": "84a669a6087c744157c2244a7936c8645c0344157630abe08b45f92c02c0432a"
     }
   ],
-  "notes": "Printer Bot 3.3.0-beta.7 is a prerelease with a birthday background and two small fixes. The dock shows Happy Birthday Uwoslab! with balloons, confetti and a cake until you switch off Birthday background, the last row of Advanced. When a picture lookup of a message (Imgur, Catbox, ImgBB) ran out of its 3 seconds, the Streamer.bot log could name a technical error instead of saying that no answer came in time; now it always says so. And a Brother VC-500W on Wi-Fi that dropped every connection while it printed made Printer Bot connect again at once, many times a second, which could use up the network ports of the PC for a few minutes; now it waits the usual 1.5 seconds between tries. From 2.5.0 on, this version needs no new import. After the update, restart Streamer.bot once, as the dock asks: it runs two copies of the action's code, and the update reaches only one of them until it starts again.",
+  "notes": "Printer Bot 3.4.0-beta.1 is a prerelease. It prints more events: Twitch charity donations, power-ups, sub upgrades, watch streaks, mod anniversaries, Bits badges, automatic rewards, goals, charity campaigns, bans, timeouts and unbans, YouTube Jewels and Kick's own Kicks gifted. The paid ones arrive switched on and the free ones off. Long gift lists print on cards and stickers, Letter takes longer ones, the Mythic Train has its own look, and several security reports are fixed. This version needs Streamer.bot 1.0.7 or newer and a new import of Printer Bot itself: its updater is new, for a security fix, and the new events come with the import. Delete the Printer Bot action, import import.prerelease.txt, switch Channel Reward on again and reload the dock. Your settings stay. In a 3.3.0 dock the Copy import code button copies 3.3.0: take import.prerelease.txt from https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt instead.",
   "successor": null,
   "revokeKeys": []
 }

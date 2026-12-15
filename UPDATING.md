@@ -37,7 +37,7 @@ Printer Bot versions older than 3.0.0 are no longer supported, and the dock page
 
 1. Copy the import code as in step 1 of [Install](README.md#install).
 2. In Streamer.bot, delete the old **Printer Bot** action.
-3. Import the new code as in step 1. An import creates the triggers again, so switch **Channel Reward** on again if you use it.
+3. Import the new code as in step 1. An import creates the triggers again, so switch **Channel Reward** on again if you use it. From 3.4.0-beta.1 the two triggers of a Kick helper (`[Kick.bot] Raid` and `[Kick.bot] Kicks gifted`) come switched off as well: switch them on again if you use one, with the WebSocket server locked (see [Printer Operation](PRINTER_OPERATION.md)).
 4. Reload the dock.
 
 Your settings stay in their own folder, and settings from 2.x load as printer 1 with no rules. If you host your own dock, upload its files again too (see [Dock Selection](DOCK_SELECTION.md)). Until you import, the dock shows the bar described under [A later change to the import](#a-later-change-to-the-import).
@@ -60,15 +60,15 @@ Right before it installs, Printer Bot checks once more that both switches are st
 
 A prerelease is a test version of the next release, with a number like 3.3.0-beta.1. The author publishes prereleases next to the releases, so that anyone who wants to can try a version early. A prerelease can have mistakes. Choosing one is up to you. Printer Bot offers no prerelease until you ask for it, and it never installs one by itself.
 
-**Trying a prerelease.** Open the Updates card, switch on **Try prerelease versions**, and a moment later the card says "Update available: <version> (prerelease)" when a prerelease newer than your version is out. Press **Update to <version> (prerelease)** twice and press **Reload dock**. A note at the top of the dock says "Prerelease <version>. This is a test version of Printer Bot and it can have mistakes." Your settings stay. When the notes of a prerelease say that it needs a new import, import its code once, [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.prerelease.txt), as in [A later change to the import](#a-later-change-to-the-import). That file holds the newest prerelease, which between a release and the next prerelease is older than the release: do not import it then.
+**Trying a prerelease.** Open the Updates card, switch on **Try prerelease versions**, and a moment later the card says "Update available: <version> (prerelease)" when a prerelease newer than your version is out. Press **Update to <version> (prerelease)** twice and press **Reload dock**. A note at the top of the dock says "Prerelease <version>. This is a test version of Printer Bot and it can have mistakes." Your settings stay. When the notes of a prerelease say that it needs a new import, import its code once, [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt), as in [A later change to the import](#a-later-change-to-the-import). That file holds the newest prerelease, which between a release and the next prerelease is older than the release: do not import it then.
 
-The prereleases of 3.2.0 were 3.2.0-beta.1 to 3.2.0-beta.9, and those of 3.3.0 were 3.3.0-beta.1 to 3.3.0-beta.7. A Printer Bot on one of them is offered the newest release, 3.3.0, and installs it with no import. Receipts that wait in the print queue stay in the folder `outbox` if you go back to 3.2.1, which does not read them: they print once you are on 3.3.0 again, or you discard them there.
+The prereleases of 3.2.0 were 3.2.0-beta.1 to 3.2.0-beta.9, and those of 3.3.0 were 3.3.0-beta.1 to 3.3.0-beta.7. A Printer Bot on one of them is offered the newest release, 3.3.0, and installs it with no import. Receipts that wait in the print queue stay in the folder `outbox` if you go back to 3.2.1, which does not read them: they print once you are on 3.3.0 again, or you discard them there. 3.4.0-beta.1, the first prerelease of 3.4.0, needs a new import and Streamer.bot 1.0.7 or newer (see *Versions that needed an import* below). Its import carries the triggers of the events it adds (see [What prints](PRINTER_OPERATION.md#what-prints)). Before you go back from it, switch those triggers off in the Printer Bot action.
 
 **From one prerelease to the next.** No import is needed unless the notes of that prerelease say so: a prerelease whose import has not changed has the same triggers, the same keys and the same updater as the one before, and a program update replaces the rest. If you host your own dock, upload its files again first (see [Dock Selection](DOCK_SELECTION.md#host-it-yourself)).
 
 **The switch Try prerelease versions.** While it is off, Printer Bot offers releases only. Switch it on and Printer Bot also looks at the prereleases the author publishes. It offers the highest version of the two lists, and a release is higher than its own prereleases. So 3.2.0 is higher than 3.2.0-beta.9, 3.2.0-beta.9 is higher than 3.2.0-beta.8, and 3.2.0-beta.1 is higher than 3.1.1. You install the offer with the two clicks of the **Update** button, as for any update. The card and the button say "prerelease" next to its number. Printer Bot checks again by itself a moment after you flip the switch, so the card shows what the change brings.
 
-The switch needs revision 3 of the updater. The **Updater** row of the Updates card says "1 (revision 3)" when you have it. Every import from 3.0.0 on has it; an import of 2.5.x that was updated to 3.x from the dock does not. With an older updater the switch is greyed out and the card says that the updater is older than the setting needs. Import Printer Bot once more to get the newer updater (see [A later change to the import](#a-later-change-to-the-import)). The switch is greyed out while **Download updates** is off as well, because nothing is fetched then.
+The switch needs revision 3 of the updater or a newer one. The **Updater** row of the Updates card says "1 (revision 3)" or a higher revision when you have it (an import of 3.4.0-beta.1 says revision 4). Every import from 3.0.0 on has it; an import of 2.5.x that was updated to 3.x from the dock does not. With an older updater the switch is greyed out and the card says that the updater is older than the setting needs. Import Printer Bot once more to get the newer updater (see [A later change to the import](#a-later-change-to-the-import)). The switch is greyed out while **Download updates** is off as well, because nothing is fetched then.
 
 **What switching it off does.** A prerelease that you installed stays installed. Printer Bot goes on running it, and it offers you the next release that is higher than it. It offers no further prerelease. To leave the prerelease at once, press **Go back to the previous version** or **Use the built-in version** (see [Going back](#going-back)).
 
@@ -84,6 +84,8 @@ Under **More** in the Updates card:
 - **Use the built-in version** switches to the program that came with your import. It stays on it, also after Streamer.bot restarts, until you press Update. Automatic installs wait meanwhile.
 
 Both buttons work while a downloaded version runs. The card says "Switching versions…" while one of them works. Automatic installs skip a version you went back from, and **Update** installs it if you want it. Going back waits at most 15 seconds for a receipt that is printing, so a receipt that is still printing then may be lost. A press within 30 seconds of the last go-back, or while an update installs, is turned away. The card then says "Printer Bot is busy with a receipt. Try again in a moment."
+
+From 3.4.0-beta.1 the dock carries a session key with every button that changes something (see SECURITY.md). A version from before 3.4.0-beta.1 cannot check it. While such a version runs (after you went back to one), **Update**, **Go back to the previous version** and **Use the built-in version** are turned away, the card says "This older version cannot check the dock. Restart Streamer.bot to leave it, then update from here.", and the Streamer.bot log says the same. Restart Streamer.bot: it starts the built-in version, which is newer, and the buttons work again.
 
 ## Settings in the Updates card
 
@@ -101,9 +103,9 @@ Most updates arrive through the dock. Some versions change something that only a
 
 **How to import.** The steps are the same for every such version.
 
-1. Open the import code of the current version, press Ctrl+A, then Ctrl+C. For a release it is [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt). For a prerelease it is [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.prerelease.txt).
+1. Open the import code of the current version, press Ctrl+A, then Ctrl+C. For a release it is [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt). For a prerelease it is [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt).
 2. In Streamer.bot, delete the old **Printer Bot** action.
-3. Click **Import**, paste and click **Import**. An import creates the triggers again, so switch **Channel Reward** on again if you use it.
+3. Click **Import**, paste and click **Import**. An import creates the triggers again, so switch **Channel Reward** on again if you use it (from 3.4.0-beta.1 also the two `[Kick.bot]` triggers, if you use a Kick helper, with the WebSocket server locked), and redo any other change you made to the triggers of the Printer Bot action.
 4. Reload the dock.
 
 Your settings stay in their own folder. If you host your own dock, upload its files again too (see [Dock Selection](DOCK_SELECTION.md)).
@@ -114,7 +116,7 @@ The Update button does not replace the import. An import carries three things th
 
 **The Updates card.** A loader that is too old for the new program also shows in the Updates card. It says "This Printer Bot needs a one-time re-import to update." or, when your updates still work, "A newer updater needs a one-time re-import. Your settings stay."
 
-**Versions that needed an import.** The last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3).
+**Versions that needed an import.** The prerelease 3.4.0-beta.1 needs one, and its import needs Streamer.bot 1.0.7 or newer. Its updater is revision 4, which no longer takes a dock command that arrives with an event (a security fix), and an older updater does not install it. Its import also carries the triggers of the new events (see [What prints](PRINTER_OPERATION.md#what-prints)): the paid ones arrive switched on and the free ones switched off. Before it, the last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3 or newer).
 
 ## The dock follows your version
 
@@ -159,7 +161,7 @@ Printer Bot has not asked for updates since its code started, or you switched **
 The sentence under it names the reason:
 
 - "Printer Bot does not know where to get updates yet. Open the dock from its web address and connect once." Open the dock from a web address (a file on your PC does not work), let it connect and press **Check now** next to *Last checked*.
-- "The update host did not answer. Check your internet connection." or "The update host answered with error 503." (the number can differ). The dock's host is down or cannot be reached. Try again later. Printer Bot keeps working.
+- "The update host did not answer. Check your internet connection." or "The update host answered with error 503." (the number can differ). The dock's host is down or cannot be reached. Try again later. Printer Bot keeps working. From 3.4.0-beta.1 on, a check also shows the first sentence when the host answers with an error or has no `core/` folder, so the dock does not tell which. The Streamer.bot log names the reason in the line "The check for a program update did not work (...)".
 - "This dock host does not offer program updates." The host has no `core/` folder. On a dock you host yourself, upload it (see [Dock Selection](DOCK_SELECTION.md#host-it-yourself)).
 - "The update was not signed by the author, so it was refused." or "The downloaded update was damaged, so it was refused." On a dock you host yourself, upload `core/` again from the same ZIP, unchanged. Check that no web server or CDN changes the files. On the author's dock, try again later. If it stays, report it as described in [SECURITY.md](SECURITY.md).
 - "The update came in a format this Printer Bot cannot read." Try again later. If it stays, import the newest code (see [Install](README.md#install)).

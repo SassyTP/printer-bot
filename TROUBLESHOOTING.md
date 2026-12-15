@@ -18,7 +18,11 @@ Channel point rewards are off by default, which keeps a run of redemptions from 
 
 ## Lock the WebSocket server (recommended)
 
-In Streamer.bot open **Servers/Clients → WebSocket Server**, switch on **Authentication**, set a **Password** and tick **Enforce**. Then enter the password in the dock's **Streamer.bot** window. With all three in place, other programs and overlays on your PC need the password to send Printer Bot commands. Without Enforce, Streamer.bot asks for the password for only some requests. The dock can use the password only over `https://` or from this PC (`127.0.0.1` or `localhost`).
+In Streamer.bot open **Servers/Clients → WebSocket Server**, switch on **Authentication**, set a **Password** and tick **Enforce**. Then enter the password in the dock's **Streamer.bot** window. With all three in place, other programs and overlays on your PC need the password to reach Streamer.bot's WebSocket. Keep Streamer.bot's **HTTP Server** off as well: when it is on, it runs actions without any password. From 3.4.0-beta.1 Printer Bot's commands also need a session key that only a connected dock receives, so a request through the HTTP server can change nothing in Printer Bot (it can still fire your other actions). Without Enforce, Streamer.bot asks for the password for only some requests. The dock can use the password only over `https://` or from this PC (`127.0.0.1` or `localhost`).
+
+From 3.4.0-beta.1 the dock checks this each time it connects. It opens a second short connection without the password and asks Streamer.bot for its version. If Streamer.bot answers, the dock shows a notice at the top that the WebSocket server is not locked, with these steps. The same notice says when the dock itself is connected without the password while Streamer.bot asks for one: it works only while Enforce is off, so enter the password in the dock's **Streamer.bot** window and click **Connect** before you tick Enforce. **Hide** puts the notice away until the dock is loaded again. It goes away for good once Streamer.bot refuses a connection without the password and the dock has logged in.
+
+If the dock's **Streamer.bot** window opens again with a reason and the words "Streamer.bot may ask for a password", Enforce is on and the dock has no password stored. Enter it, keep **Remember on this computer** ticked and click **Connect**.
 
 ## Check your import (optional)
 
@@ -27,7 +31,7 @@ In Streamer.bot open **Servers/Clients → WebSocket Server**, switch on **Authe
 - **From the dock.** After you click **Copy import code**, the dock shows "SHA-256 of the text copied". The value must equal the first value in [import.sha256.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.sha256.txt) on GitHub (case does not matter). The dock works that value out itself, so it can vouch only for a dock you trust.
 - **From a file.** Save [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt) from GitHub (in your browser, **Save page as**). In PowerShell type `Get-FileHash -Algorithm SHA256 ` (with a trailing space), drag the saved file into the window and press Enter. The printed **Hash** must equal the first value in `import.sha256.txt`.
 
-The prerelease has its own pair of files, [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.prerelease.txt) and [import.prerelease.sha256.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.prerelease.sha256.txt). The dock page of a prerelease copies `import.prerelease.txt` and names `import.prerelease.sha256.txt` in the line under the fingerprint. Compare in the same two ways.
+The prerelease has its own pair of files, [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt) and [import.prerelease.sha256.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.sha256.txt). The dock page of a prerelease copies `import.prerelease.txt` and names `import.prerelease.sha256.txt` in the line under the fingerprint. Compare in the same two ways.
 
 If the values differ, do not import. Get the file again and, if it still differs, report it as described in [SECURITY.md](SECURITY.md). The fingerprint covers the import only. A program update that the dock installs later has its own check, the author's signature (see [How it is protected](PRIVACY.md#how-it-is-protected)).
 
@@ -79,6 +83,7 @@ Check in this order:
 - The action is disabled. The dock then says "Streamer.bot did not answer. Is the Printer Bot action enabled?".
 - **Ignore test triggers** is on and the event is a Test or Simulate.
 - **Free receipts per minute** was reached ("Skipped by that limit").
+- For a Kick gift of the Kick.bot helper, **Kick gift receipts per minute** was reached (the Streamer.bot log says so).
 - The Channel Reward trigger is still off (the default) or is set to a different reward.
 - The printer is off or disconnected. Stuck jobs show as "3 receipts waiting in the queue, the oldest for 5 min. Is the printer connected and on?".
 - From 3.3.0, receipts wait in Printer Bot's print queue. The card of the printer says how many and why (see *Receipts wait in the print queue*).
@@ -127,6 +132,16 @@ Update to 3.0.5. Before it, every receipt browser that started with a new profil
 
 Install or repair Microsoft Edge (it comes with Windows 10 and 11), then press **Test print** again.
 
+### "another Printer Bot (in Streamer.bot 1234) uses the receipt browser of this Windows account"
+
+From 3.4.0-beta.1 one Printer Bot prints at a time on a Windows account. Printer Bot draws its receipts in a hidden Edge window, the receipt browser, and a second Streamer.bot with Printer Bot on the same account would share it and could mix up the receipts of the two. So the Printer Bot of the Streamer.bot that uses the browser first keeps it, and the other prints nothing and says this, with the process number of the first Streamer.bot. Close the other Streamer.bot, or take Printer Bot out of it. Once it has closed, the next receipt takes the browser and prints.
+
+This holds for every receipt browser of the account, the extra ones that **Printers per browser** adds included: the second Streamer.bot prints on none of its printers.
+
+### "another Printer Bot is taking the receipt browser of this Windows account just now"
+
+Two Printer Bots looked at the receipt browser at the same moment, and this one waited 3 seconds for the other to finish. It prints nothing while it cannot have the browser, so that the two never share it. Close the other Streamer.bot, or take Printer Bot out of it.
+
 ### The dock says "Enter a whole number from 1 to 100." under Printers per browser
 
 The setting takes a whole number from 1 to 100. A 0, a negative number, a fraction, text or an empty box is refused, and the number that was in use stays. Type a number such as 3 and the message goes.
@@ -142,6 +157,10 @@ From 3.3.0 the receipts of a printer that is held back wait in Printer Bot's pri
 ### A sticker printer holds its receipts, or prints nothing
 
 A Brother VC-500W on Wi-Fi (from 3.2.0) keeps its receipts while it cannot print (from 3.3.0 in the print queue, with no limit of their own; until then up to ten), and the card of the printer says why: **asleep** (the printer went to sleep after some idle minutes and answers nothing; press its power button once, and the waiting receipts print), **no tape** (put a cassette in, or close the cover), **busy, or its last sticker is still in the slot** (take the sticker out; the printer stops while one is there), or **does not answer** (the printer is off, or not on this network; the address must be a private address or one in the same subnet as this PC, and a name must resolve to one). Printer Bot tries again every few seconds by itself. **Clear stuck jobs** drops the waiting receipts, **Try again** tries at once. Over USB the printer says nothing back: if nothing prints, look at the printer's lights, and at the Windows print queue of the printer, where the job waits as any receipt does. A sticker that comes out blank, or a jam, after the printer printed: tell the author the firmware version of the printer (its web page), as the printers of 2022 and 2026 cut at different moments.
+
+If the log says `A sticker for printer ... came out ... rows long, longer than its maximum sticker length of ... mm, so it was cut there`, the receipt page did not fit the sticker to the maximum, and Printer Bot cut it there itself. **Reload dock** and **Reset renderer** bring the page of this version back.
+
+Until 3.4.0-beta.1 a receipt longer than the longest sticker (16.5 in), such as an order with many items, was refused, drawn again and then held the printer's queue. From 3.4.0-beta.1 every receipt on a sticker printer is held to 16.5 in and to the printer's **Maximum sticker length**, so this no longer happens. A long message is cut and fades out, and the log says `Receipt from <name> cut to ...`.
 
 ### The dock says a printer looks like an office printer
 
@@ -159,9 +178,13 @@ From 3.2.0 Printer Bot asks the driver for the tray of the printer's row **Tray*
 
 Printer Bot asks the driver for its own paper of 4 x 6 inches, upright, and turns the picture of the card a quarter turn to fit it, so the card comes out in landscape as you read it. The driver has the last word. Check three things. The tray that the driver takes 4 x 6 paper from (often a photo or manual feed tray) holds 4 x 6 paper, and the printer's own panel says 4 x 6 for that tray where it asks. No scaling such as "Fit to page" or "Shrink to fit" is on in the printer's defaults (Settings, Printers, your printer, Printing preferences), because Printer Bot sizes the card itself. The driver lists a paper of 4 x 6 inches: a driver that has none and cannot make a paper of the user's size prints the card on the paper it is set to, often Letter. Printer Bot still asks such a driver for the tray of the card and puts the card at the top of that paper, in the middle, so a card in that tray comes out right; the log says so once in a while (*has no paper of 4 x 6 in*). Before, the card came from the tray of the printer's own settings, often Letter from Tray 1. A paper size of 4 x 6 in for the printer, in its own app or driver, prints the card on paper of its size. If the card is cut at an edge, the printer cannot print that close to it: Printer Bot keeps 0.2 inch of paper on every side and makes the card smaller when the printable area is smaller. **Preview only** shows what Printer Bot makes of a card, before the driver.
 
-### The log says "This receipt is taller than 10 pages of Letter paper"
+### The log says "This receipt is taller than 20 pages of Letter paper"
 
-A receipt on Letter paper is one page. Only a gifted-subs list with more than 100 names takes more, and then it prints at most 10 pages in black and white and 5 in color. The log says when a list is longer than that, with the number of pages that printed (a theme.css that makes a receipt taller than its pages would say it too). A color page takes 20 MB of memory, which is why color stops sooner. Switch the printer to black and white, or to a roll, if you want a list that long in full.
+A receipt on Letter paper is one page. Only a gifted-subs list with more than 100 names takes more, and then it prints at most 50 pages in black and white and 20 in color (from 3.4.0-beta.1, until then 10 and 5). Twitch's largest gift, 1,000 names, takes about 10 pages. The log says when a list is longer than that, with the number of pages that printed (a theme.css that makes a receipt taller than its pages would say it too). A color page takes 20 MB of memory, which is why color stops sooner. Switch the printer to black and white, or to a roll, if you want a list that long in full.
+
+### The log says "This gift list is longer than 75 cards of 4 x 6 in" or "longer than 75 stickers"
+
+From 3.4.0-beta.1 a gift list on a 4 x 6 in card prints in pieces, three to a card, and one on a sticker printer prints as several stickers of at most 420 mm. A list prints at most 5,000 names and says how many more there were, which takes about 35 cards. A printer stops at 75 cards or 75 stickers, and the log says how many printed. A theme.css that makes the names much taller than usual reaches that, and from 3.4.0-beta.1 so does a short **Maximum sticker length**, since each sticker of a list is at most that long (a list of 1,000 names takes about 85 stickers of 25 mm on 50 mm tape). Print such a list on a roll if you want it in full. Over USB the stickers of a list go to Windows one at a time: the next one goes once Windows reports the one before it printed, so a sticker that Windows loses prints again and the stickers before it do not.
 
 ### A gift list takes two pages, or the names are small
 
@@ -195,6 +218,10 @@ From 3.3.0 a receipt that its printer cannot take waits in Printer Bot's print q
 
 Printer Bot counts a receipt as printed only when Windows says the job printed. A job that leaves the Windows print queue without that prints again. After the second time the receipt waits for you, and the card says "Windows did not report a receipt for printer N as printed, twice". Either the job was cancelled in Windows twice (use **Discard** in the dock for a receipt that should not print), or the printer's driver does not report printed jobs. Press **Try again** to print it once more, or **Discard**. If it happens with every receipt of a printer, tell the author which printer and driver it is.
 
+### A receipt is set aside, and its printer goes on
+
+From 3.4.0-beta.1 a receipt that Printer Bot itself cannot produce does not hold up its printer. When a waiting receipt could not be drawn after its tries, or its picture or its event cannot be read, or it is of a kind this version cannot print (a receipt of a newer version after going back to an older one), the dock lists it with the reason and "It is set aside, so printer N goes on with the receipts after it." The receipts after it print in their order. The receipt stays in the queue and is not lost. Press **Try again** to put it first again (it is drawn next), or **Discard** to drop it. It still counts as waiting, so a test print to that printer is refused until it is gone. A problem of the printer or of Windows (offline, out of paper, a job that left the Windows queue twice) still holds the printer's receipts in order, as before.
+
 ### A receipt printed twice
 
 Rarely, a receipt prints twice: when Streamer.bot or the PC stopped right after the printer printed and before Windows said so, or when Windows dropped a job that had printed. Printer Bot prints a receipt again when it cannot tell that it printed, because a second copy is better than none.
@@ -211,9 +238,26 @@ Printer Bot could not read or write its folder `outbox` (in the data folder; see
 
 From 3.0 every printer with a print queue on this PC has the button **Clear print queue** in its card. Press it and press it again when it asks. It takes every job out of the Windows print queue of that printer, the documents of other programs as well, and the sentence under the button says how many jobs went. A queue on a network share has no button, so clear it in Windows (Settings, Printers, the printer, Open print queue).
 
+From 3.4.0-beta.1 the second press must reach Printer Bot within 5 seconds of the first, and from the same dock. If the log says "the second click came too late, or from another dock. Nothing was done. Click twice again.", press the button twice again. **Discard all** of the print queue works the same way.
+
 ### The dock says every printer has Allow Twitch High Roller prints turned off
 
 **Twitch High Roller threshold (bits)** is above 0, which makes cheers of that many bits print their message styled, and the switch **Allow Twitch High Roller prints** (named *Allow High Roller prints* before 3.0.2) is off under every printer. Those cheers print as ordinary cheers on all printers. Turn the switch on under a printer, or set **Twitch High Roller threshold (bits)** to 0 if you meant to switch High Roller off. The switch shows only while **Twitch High Roller threshold (bits)** is above 0, and the dock remembers its setting while it is hidden. From 3.0.3 the warning is under that setting, in the Twitch group of **Advanced**, and while **Advanced** is closed its summary says *Twitch High Roller off on every printer*.
+
+### A High Roller message printed as plain typed text
+
+From 3.4.0-beta.1 a routing rule that tests the message reads the words as the receipt prints them as well as the typed words. Printer Bot measures a styled High Roller message on the receipt page before it routes it, on every printer the event can reach, only when a rule of that event tests the message. The Streamer.bot log says why a message printed plain:
+
+- `The printed text of a High Roller message could not be measured (...), so it prints as plain typed text on printer ...`: the measure failed or took longer than a second (the reason is in the brackets). The rules judged the typed words, and the printers named print the message without its styles. A receipt browser that was still starting is the usual cause. The next cheer is measured again.
+- `... printed other words on printer ... than its route was judged by, and the routing rules would judge them otherwise, so it was drawn again as plain typed text`: the styles showed other words than the ones the route was judged by, so the receipt printed plain on the printers it was routed to. It went to no other printer.
+- `The receipt page could not say what text a ... message printed on printer ..., so it was drawn again as plain typed text`: the receipt page could not read the printed words, or gave none. **Reload dock** and **Reset renderer** bring the page of this version back.
+- `... printed other words on printer ... than it was measured with, and the routing rules judge them the same. It printed as drawn.`: a note only. The receipt printed styled.
+
+- `A waiting ... receipt for printer ... is drawn again as plain typed text: with the words it prints, the routing rules would no longer send it there.`: a receipt that waited in the print queue keeps its printer. It is measured again, and prints plain when the rules, with its printed words, would no longer send it there (for example after a change of the rules). It prints styled while they still would.
+
+- `Windows OCR could not read a High Roller message (...), so it printed as drawn, without that reading.`: from 3.4.0-beta.1 Windows' text recognition reads the message box of the printed picture as one more reading for the rules. It could not (the reason is in the brackets: no OCR language is installed for the languages of your Windows user, the 0.3 second budget ran out, or the receipt page did not say where the message is), so the message printed styled as the page drew it. The line comes once until Streamer.bot starts again. To have OCR, install the optical character recognition feature of a language you use, in the language settings of Windows. Then restart Streamer.bot.
+
+The rules read the printed words of every printer the event can reach, so a cheer can go to a printer by the words another printer would print. Each line is written at most every 30 seconds. The dock's route check judges the typed words only.
 
 ### A Super Chat did not print as a YouTube High Roller message
 

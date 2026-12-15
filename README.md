@@ -54,6 +54,8 @@ The newest release is **3.3.0**. Printer Bot 3.0.0 and newer update from the **U
 | Streamlabs | Donations |
 | Fourthwall | Donations, orders, memberships |
 
+From 3.4.0-beta.1 Printer Bot also prints Twitch charity donations, Bits power-ups, sub upgrades, watch streaks, mod anniversaries, Bits badges, automatic Channel Point rewards, goals, charity campaigns, bans, timeouts and unbans, YouTube Jewels and Kick's own Kicks gifted trigger. Their triggers come with the import of Printer Bot. The paid ones arrive switched on: charity donations, Bits power-ups, sub upgrades, YouTube Jewels and Kicks gifted. The free ones arrive switched off until you switch them on in Streamer.bot. The import of 3.4.0-beta.1 needs Streamer.bot 1.0.7 or newer.
+
 The full list, with what each receipt shows, is in [What prints](PRINTER_OPERATION.md#what-prints).
 
 ### What a receipt shows
@@ -117,7 +119,7 @@ The full list, with what each receipt shows, is in [What prints](PRINTER_OPERATI
 ## Requirements
 
 - **Windows 10 or 11** (developed and tested on Windows 11) and **Microsoft Edge**, which comes with Windows.
-- **Streamer.bot 1.0.x.** Hype Train receipts need Streamer.bot 1.0.4 or newer, because Twitch stopped sending the old Hype Train events in January 2026. The dock also needs Streamer.bot's WebSocket server, which a fresh install starts by itself.
+- **Streamer.bot 1.0.x.** The import of Printer Bot 3.4.0-beta.1 needs Streamer.bot 1.0.7 or newer, because some of its triggers are new in Streamer.bot 1.0.5 and 1.0.7. Hype Train receipts need Streamer.bot 1.0.4 or newer, because Twitch stopped sending the old Hype Train events in January 2026. The dock also needs Streamer.bot's WebSocket server, which a fresh install starts by itself.
 - **A printer.** A receipt printer, inkjet or laser printer installed in Windows with its driver, or a Brother VC-500W (over Wi-Fi it needs no driver). See [Printers and paper](#printers-and-paper). No printer at all works too, with **Preview only**.
 - **OBS**, for the dock. Printer Bot prints without it.
 
@@ -132,6 +134,8 @@ Installing takes two steps.
 2. **Add the dock to OBS.** In OBS choose **Docks → Custom Browser Docks**, enter a name (for example `Printer Bot`) and the address `https://printer-bot.spore-ta-potty.com/`, then click **Apply**. The dock connects to the Streamer.bot on your PC by itself. Under **Printer** pick your receipt printer (Auto-detect is only a guess). Under **Test**, pick a sample and press **Test print**. A sample receipt comes out, or is saved as a picture in *Preview only* mode. **Show last receipt** shows what was sent to the printer.
 
 Printer Bot now prints a receipt for every event listed under [What prints](PRINTER_OPERATION.md#what-prints). Channel point rewards stay off until you switch them on (see [Channel point rewards](TROUBLESHOOTING.md#channel-point-rewards)).
+
+From 3.4.0-beta.1 the import also carries the triggers of the new events. The paid ones (Twitch charity donations, Bits power-ups, sub upgrades, YouTube Jewels and Kick's own Kicks gifted) arrive switched on. The free ones (watch streaks, mod anniversaries, Bits badges, automatic Channel Point rewards, goals, charity campaigns, bans, timeouts and unbans) arrive switched off. Switch on the ones you want in Streamer.bot. This import needs Streamer.bot 1.0.7 or newer.
 
 Prerelease versions (test versions of the next release) come through the dock: switch **Try prerelease versions** on in the Updates card. [Prerelease versions](UPDATING.md#prerelease-versions) says what to expect.
 
