@@ -133,6 +133,8 @@ Installing takes two steps.
 
 2. **Add the dock to OBS.** In OBS choose **Docks → Custom Browser Docks**, enter a name (for example `Printer Bot`) and the address `https://printer-bot.spore-ta-potty.com/`, then click **Apply**. The dock connects to the Streamer.bot on your PC by itself. Under **Printer** pick your receipt printer (Auto-detect is only a guess). Under **Test**, pick a sample and press **Test print**. A sample receipt comes out, or is saved as a picture in *Preview only* mode. **Show last receipt** shows what was sent to the printer.
 
+**Recommended: lock Streamer.bot's WebSocket server.** In Streamer.bot open **Servers/Clients**, **WebSocket Server**, switch on **Authentication**, set a **Password** and tick **Enforce**. Then enter the password in the dock's **Streamer.bot** window. Without a password, or with **Enforce** off, any program or web page on your PC can use every button of the dock. See [Lock the WebSocket server](TROUBLESHOOTING.md#lock-the-websocket-server-recommended).
+
 Printer Bot now prints a receipt for every event listed under [What prints](PRINTER_OPERATION.md#what-prints). Channel point rewards stay off until you switch them on (see [Channel point rewards](TROUBLESHOOTING.md#channel-point-rewards)).
 
 From 3.4.0-beta.1 the import also carries the triggers of the new events. The paid ones (Twitch charity donations, Bits power-ups, sub upgrades, YouTube Jewels and Kick's own Kicks gifted) arrive switched on. The free ones (watch streaks, mod anniversaries, Bits badges, automatic Channel Point rewards, goals, charity campaigns, bans, timeouts and unbans) arrive switched off. Switch on the ones you want in Streamer.bot. This import needs Streamer.bot 1.0.7 or newer.

@@ -15,6 +15,7 @@ avatars.json
 receipts/
 last_event.json
 last_receipt.png
+.claude/
 
 # the hidden Edge's profile folders
 edge-profile/

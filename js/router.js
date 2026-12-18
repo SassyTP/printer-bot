@@ -28,6 +28,13 @@
 // link, How to import. It opens the guide in a new tab and changes nothing in this page: it does not swap the frame. Like every hint of "core", the block is
 // unsigned and enables nothing.
 //
+// Router 7 adds the button Show import code to that notice. A press opens a panel in the bar that fetches the import of the notice from the top of
+// this web host (import.txt for a release, import.prerelease.txt for the prerelease notice), shows it with its SHA-256 and has a Copy button.
+// The SHA-256 is computed here over exactly the bytes that came, and the panel links the checksum file on GitHub to compare it with. The checksum
+// files are not on the web host on purpose: a value from the same host would prove nothing. The import is fetched only on a press, never on load.
+// The panel says what the hash covers (the owner's card on review F5.1.2): it shows that the code arrived whole, and a check that does not trust
+// this web host is to download the import from GitHub (linked next to the checksum file) and compare.
+//
 // Rules this file follows:
 //   - Everything from Streamer.bot and from versions.json is untrusted. A version must follow the rule in the VERSIONS section (at most 40 characters).
 //     Page names must match a strict pattern, and anything else in the list is ignored.
@@ -41,7 +48,7 @@
 
 // The number of this router. A larger "router" number in versions.json makes this page reload itself once at ./?r=<number>,
 // which is a new address, so an old cached index.html and router.js are replaced. The build tool keeps the two numbers in step.
-const ROUTER_BUILD = 6;
+const ROUTER_BUILD = 7;
 
 const MANIFEST_TIMEOUT_MS = 8000;      // fetching versions.json
 const CONNECT_TIMEOUT_MS = 3000;       // connecting to Streamer.bot, up to and including its greeting
@@ -67,6 +74,16 @@ const MAX_SWITCHES = 2;
 const MAX_UPDATE_SWITCHES = 6;
 const MAX_MANIFEST_BYTES = 65536;
 const MAX_FRONTENDS = 50;
+const IMPORT_TIMEOUT_MS = 20000;                 // fetching the import code after a press of Show import code
+const MAX_IMPORT_BYTES = 4 * 1024 * 1024;        // the import of 3.4.0-beta.2 is about 0.9 MB
+// Where the checksum files of the imports are published on GitHub: the release files on master, the prerelease files on beta (UPDATING.md
+// links the imports the same way). The panel links them and never fetches them.
+const SUM_RELEASE = 'https://github.com/SassyTP/printer-bot/blob/master/import.sha256.txt';
+const SUM_PRERELEASE = 'https://github.com/SassyTP/printer-bot/blob/beta/import.prerelease.sha256.txt';
+// The import files themselves on GitHub, as UPDATING.md links them (review F5.1.2, the owner's card "Say what it covers"): a person who does not
+// trust this web host downloads the import from there and compares. Linked only, never fetched.
+const FILE_RELEASE = 'https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt';
+const FILE_PRERELEASE = 'https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt';
 
 const FRAME_NAME = 'printer-bot-dock';
 const REMEMBER_KEY = 'pbBackendVersion';       // the last backend version seen (localStorage)
@@ -305,6 +322,33 @@ function PickFrontend(manifest, backendVersion) {
     return best;
 }
 
+// Reads the body of a fetch answer, but never more than max bytes of it. The bytes are counted as they come, after the browser has unpacked them,
+// and the read stops at the first byte past max: the rest is cancelled and never held. So an answer with no Content-Length, one whose
+// Content-Length counts only the packed bytes (gzip), or one that never ends cannot fill the memory of the OBS browser (review F5.2.1).
+// A read that never ends otherwise is ended by the caller's timeout, which aborts the fetch and so this read.
+// Returns a Uint8Array with the whole body, or null when the body is larger than max. Throws when the body cannot be read.
+async function ReadCapped(res, max) {
+    if (!res.body) return new Uint8Array(0);
+    const reader = res.body.getReader();
+    const parts = [];
+    let total = 0;
+    try {
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (!(value instanceof Uint8Array)) throw new Error('the body is not bytes');
+            total += value.length;
+            if (total > max) return null;
+            parts.push(value);
+        }
+    }
+    finally { reader.cancel().catch(() => {}); }
+    const all = new Uint8Array(total);
+    let at = 0;
+    for (const part of parts) { all.set(part, at); at += part.length; }
+    return all;
+}
+
 // Returns { manifest, router }. manifest is null when the file has no list of dock pages. router is the router number the file asks for (0 when it names none).
 // The number is read apart from the list, so a router that cannot read a newer file format can still update itself.
 async function LoadManifest() {
@@ -317,9 +361,10 @@ async function LoadManifest() {
         try { res = await fetch(url.href, { cache: 'no-store', credentials: 'omit', signal: abort.signal }); }
         catch (e) { throw new Error(abort.signal.aborted ? 'it took too long' : 'the request failed'); }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        let text;
-        try { text = await res.text(); } catch (e) { throw new Error('it could not be read'); }
-        if (text.length > MAX_MANIFEST_BYTES) throw new Error('it is far larger than a real one');
+        let bytes;
+        try { bytes = await ReadCapped(res, MAX_MANIFEST_BYTES); } catch (e) { throw new Error('it could not be read'); }
+        if (bytes === null) throw new Error('it is far larger than a real one');
+        const text = new TextDecoder('utf-8').decode(bytes);
         let raw;
         try { raw = JSON.parse(text); } catch (e) { throw new Error('it is not valid JSON'); }
         return { manifest: NormalizeManifest(raw), router: isObj(raw) && Number.isInteger(raw.router) && raw.router >= 0 ? raw.router : 0 };
@@ -427,6 +472,105 @@ function ProbeBackend(actionId) {
 }
 
 
+/////////////////
+// IMPORT CODE //
+/////////////////
+
+// The import file a notice is about, and the checksum file published for it. The prerelease notice (which NeedsImportNotice gives only to a
+// person who switched on Try prerelease versions) gets the prerelease import, every other notice the import of the release. null for no notice.
+function ImportFileFor(notice) {
+    if (!isObj(notice)) return null;
+    return notice.prerelease === true
+        ? { file: 'import.prerelease.txt', sum: 'import.prerelease.sha256.txt', sumUrl: SUM_PRERELEASE, fileUrl: FILE_PRERELEASE }
+        : { file: 'import.txt', sum: 'import.sha256.txt', sumUrl: SUM_RELEASE, fileUrl: FILE_RELEASE };
+}
+
+// SHA-256 in plain JavaScript, the same function as in the dock pages: crypto.subtle only exists on https and localhost pages, and a dock may be
+// served over plain http. Takes a Uint8Array and returns 64 lower-case hex digits.
+const SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+
+function Sha256Hex(bytes) {
+    const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const len = bytes.length;
+    const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+    padded.set(bytes);
+    padded[len] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(padded.length - 8, Math.floor(len / 0x20000000), false);              // the length in bits, as 64 bits
+    view.setUint32(padded.length - 4, (len % 0x20000000) * 8, false);
+    const w = new Uint32Array(64);
+    for (let off = 0; off < padded.length; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+            const a = w[i - 15], b = w[i - 2];
+            const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+            const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+            w[i] = w[i - 16] + s0 + w[i - 7] + s1;                                       // a Uint32Array wraps at 32 bits
+        }
+        let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], hh = H[7];
+        for (let i = 0; i < 64; i++) {
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const t1 = (hh + S1 + ((e & f) ^ (~e & g)) + SHA256_K[i] + w[i]) | 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+            hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += hh;
+    }
+    return Array.from(H, x => x.toString(16).padStart(8, '0')).join('');
+}
+
+// The text of an import file, or why it is not one. An import is printable ASCII (one line of base64 today). A line feed and a tab are let through,
+// a carriage return and every other byte are not, so the text shown, the text copied and the bytes hashed are always the same characters.
+// Takes a Uint8Array and returns { text } or { error }.
+function ImportText(bytes) {
+    if (!(bytes instanceof Uint8Array) || bytes.length === 0) return { error: 'the file is empty' };
+    if (bytes.length > MAX_IMPORT_BYTES) return { error: 'it is far larger than a real import' };
+    const parts = [];
+    for (let i = 0; i < bytes.length; i += 8192) {
+        const part = bytes.subarray(i, i + 8192);
+        for (let k = 0; k < part.length; k++) {
+            const c = part[k];
+            if ((c < 0x20 || c > 0x7e) && c !== 0x0a && c !== 0x09) return { error: 'it is not an import (it holds a character no import has)' };
+        }
+        parts.push(String.fromCharCode.apply(null, part));
+    }
+    const text = parts.join('');
+    if (text.trim() === '') return { error: 'the file is empty' };
+    return { text };
+}
+
+// Fetches one import file from the folder of this page. Returns { text, sha256 }, the SHA-256 being the one of the bytes that came. Throws an Error
+// whose message says why, for the panel to show.
+async function LoadImportCode(file) {
+    const url = new URL(file, BASE);
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), IMPORT_TIMEOUT_MS);
+    try {
+        let res;
+        try { res = await fetch(url.href, { cache: 'no-store', credentials: 'omit', signal: abort.signal }); }
+        catch (e) { throw new Error(abort.signal.aborted ? 'it took too long' : 'the request failed'); }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const declared = Number(res.headers.get('content-length'));
+        if (declared > MAX_IMPORT_BYTES) throw new Error('it is far larger than a real import');
+        let bytes;
+        try { bytes = await ReadCapped(res, MAX_IMPORT_BYTES); }
+        catch (e) { throw new Error(abort.signal.aborted ? 'it took too long' : 'it could not be read'); }
+        if (bytes === null) throw new Error('it is far larger than a real import');
+        const got = ImportText(bytes);
+        if (got.error) throw new Error(got.error);
+        return { text: got.text, sha256: Sha256Hex(bytes) };
+    }
+    finally { clearTimeout(timer); }
+}
+
+
 /////////////
 // SCREEN  //
 /////////////
@@ -438,6 +582,10 @@ let switches = 0, updateSwitches = 0, fellBack = false, failedPage = '';
 let backendVersion = null;       // the version of the action when the router knows it from a live answer (the probe or a dock message), else null
 let backendPrerelease = false;   // did the status of the probe say that the person switched on Try prerelease versions? A dock message does not change it
 let noticeTarget = '';           // the version the notice about a new import on screen is about ('' when that notice is not on screen)
+let noticeImport = null;         // ImportFileFor of the notice on screen (null when that notice is not on screen)
+let codeRun = 0;                 // counts the openings and closings of the import panel, so the answer of an older fetch is dropped
+let codeFile = '';               // the import file the open panel is about ('' when the panel is closed)
+let codeText = '';               // the import text the panel shows and Copy copies ('' until it has come)
 
 function SetView(kind, text, showRetry) {
     $('router-view').hidden = false;
@@ -471,15 +619,112 @@ function RefreshBanner() {
     const notice = live ? NeedsImportNotice(currentManifest, backendVersion, backendPrerelease) : null;
     const showNotice = !!notice && !NoticeDismissed(notice.target);
     noticeTarget = showNotice ? notice.target : '';
+    noticeImport = showNotice ? ImportFileFor(notice) : null;
+    // An open import panel stays only while the notice it belongs to asks for the same import file
+    if (codeFile && (!noticeImport || noticeImport.file !== codeFile)) CloseImportCode();
     if (showNotice) {
         $('router-banner-text').textContent = `Printer Bot ${notice.target}${notice.prerelease ? ' (prerelease)' : ''} needs a new import in Streamer.bot. `
             + `The Update button in the dock cannot replace what an import carries (the triggers, the action and the updater), so import once. Your settings stay. Your Printer Bot is ${str(backendVersion, 40)}.`;
     }
     // The notice has the link How to import. Show how, the button of the banner that router 6 dropped, is in no index.html of router 6; an older one never shows it.
-    const how = $('banner-show-button'), guide = $('banner-import-link');
+    const how = $('banner-show-button'), guide = $('banner-import-link'), code = $('banner-code-button');
     if (how) how.hidden = true;
     if (guide) guide.hidden = !showNotice;
+    // Router 7: Show import code. An index.html of router 6 or older has no such button and no panel, and the notice there works as before.
+    if (code) code.hidden = !showNotice || !$('import-panel');
     $('router-banner').hidden = !showNotice;
+    ApplyBannerOffset();
+}
+
+// The elements of the import panel (index.html of router 7). Returns null when the page has not all of them (an older index.html).
+function CodeElements() {
+    const e = {
+        panel: $('import-panel'), button: $('banner-code-button'), status: $('import-status'), compare: $('import-compare'),
+        compareFile: $('import-compare-file'), fileLink: $('import-file-link'), sumLink: $('import-sum-link'), area: $('import-code'), copyRow: $('import-copy-row'), copy: $('import-copy-button'), copied: $('import-copied'),
+    };
+    return Object.values(e).every(Boolean) ? e : null;
+}
+
+// Closes the import panel and forgets its text. A fetch still under way finds codeRun moved on and drops its answer.
+function CloseImportCode() {
+    codeRun++;
+    codeFile = '';
+    codeText = '';
+    const e = CodeElements();
+    if (!e) return;
+    e.panel.hidden = true;
+    e.area.value = '';
+    e.copied.textContent = '';
+    e.button.textContent = 'Show import code';
+    e.button.setAttribute('aria-expanded', 'false');
+}
+
+// Show import code: opens the panel and fetches the import of the notice on screen. A second press closes the panel.
+// The text goes into the page through textContent and the value of a read-only textarea only.
+async function ToggleImportCode() {
+    const e = CodeElements();
+    if (!e) return;
+    if (codeFile) { CloseImportCode(); ApplyBannerOffset(); return; }
+    const which = noticeImport;
+    if (!which) return;
+    const run = ++codeRun;
+    codeFile = which.file;
+    codeText = '';
+    e.button.textContent = 'Close import code';
+    e.button.setAttribute('aria-expanded', 'true');
+    e.status.textContent = `Loading ${which.file}...`;
+    e.compare.hidden = true;
+    e.area.hidden = true;
+    e.area.value = '';
+    e.copyRow.hidden = true;
+    e.copied.textContent = '';
+    e.panel.hidden = false;
+    ApplyBannerOffset();
+    let got;
+    try { got = await LoadImportCode(which.file); }
+    catch (err) {
+        if (run !== codeRun) return;
+        e.status.textContent = `Could not load ${which.file} (${messageOf(err)}). How to import shows where else to get the import.`;
+        ApplyBannerOffset();
+        return;
+    }
+    if (run !== codeRun) return;
+    codeText = got.text;
+    e.status.textContent = `SHA-256 of ${which.file}: ${got.sha256}`;
+    e.compareFile.textContent = which.file;
+    e.fileLink.href = which.fileUrl;
+    e.fileLink.textContent = which.file;
+    e.sumLink.href = which.sumUrl;
+    e.sumLink.textContent = which.sum;
+    e.compare.hidden = false;
+    e.area.value = got.text;
+    e.area.hidden = false;
+    e.copyRow.hidden = false;
+    ApplyBannerOffset();
+}
+
+// Copy: the clipboard of a secure page (https, localhost), else the selected text of the read-only box and the copy command of the browser.
+// When neither works the text stays selected for Ctrl+C. Nothing but the import text of the panel is ever put on the clipboard.
+async function CopyImportCode() {
+    const e = CodeElements();
+    if (!e || !codeFile || !codeText) return;
+    const run = codeRun, text = codeText;
+    let copied = false;
+    try {
+        if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+        }
+    } catch (err) { console.warn('[Printer Bot router] The clipboard refused the import code:', messageOf(err)); }
+    if (run !== codeRun) return;
+    if (!copied && e.area.value === text) {
+        e.area.focus();
+        e.area.select();
+        try { copied = document.execCommand('copy') === true; } catch (err) { }
+    }
+    e.copied.textContent = copied
+        ? 'Copied. Now import it in Streamer.bot.'
+        : 'Your browser would not copy it. The code is selected: press Ctrl+C, then paste it into Streamer.bot Import.';
     ApplyBannerOffset();
 }
 
@@ -676,11 +921,13 @@ async function Start(quiet) {
 
 on('retry-button', 'click', () => Start(false));
 on('banner-hide-button', 'click', HideBanner);
+on('banner-code-button', 'click', () => { ToggleImportCode().catch(err => console.error('[Printer Bot router] Show import code failed:', err)); });
+on('import-copy-button', 'click', () => { CopyImportCode().catch(err => console.error('[Printer Bot router] Copy failed:', err)); });
 if (typeof ResizeObserver === 'function' && $('router-banner')) new ResizeObserver(ApplyBannerOffset).observe($('router-banner'));
 else window.addEventListener('resize', ApplyBannerOffset);
 
 // The pure parts are public so that tests can call them
-window.PrinterBotRouter = Object.freeze({ ROUTER_BUILD, ParseVersion, CompareVersionTexts, IsPrerelease, NormalizeManifest, PickFrontend, NeedsImportNotice });
+window.PrinterBotRouter = Object.freeze({ ROUTER_BUILD, ParseVersion, CompareVersionTexts, IsPrerelease, NormalizeManifest, PickFrontend, NeedsImportNotice, ImportFileFor, ImportText, Sha256Hex, ReadCapped });
 
 if (window.name === FRAME_NAME) SetView('error', 'This page is the router. It cannot open inside the dock frame.', false);
 else Start(false);

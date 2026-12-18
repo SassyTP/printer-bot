@@ -148,6 +148,8 @@ body {
 
 .router-banner-buttons {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.5em;
     margin-left: auto;
 }
@@ -174,6 +176,54 @@ body {
 
 .router-banner-buttons button:hover,
 .router-banner-buttons a:hover {
+    opacity: 1;
+}
+
+/* The panel of Show import code (router 7). It comes before the buttons in index.html and is drawn after them, on a line of its own. */
+.router-import {
+    order: 1;
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.router-import-line {
+    margin: 0 0 0.4em 0;
+    overflow-wrap: anywhere;
+}
+
+.router-import-line a {
+    color: var(--warn-color);
+}
+
+.router-import-code {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0 0 0.4em 0;
+    padding: 0.3em 0.5em;
+    font-family: Consolas, monospace;
+    font-size: 0.85em;
+    color: white;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.3em;
+    resize: none;
+    overflow-wrap: anywhere;
+}
+
+#import-copy-button {
+    padding: 0.3em 0.9em;
+    font-size: 1em;
+    font-weight: 600;
+    color: white;
+    background-color: var(--button-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5em;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+#import-copy-button:hover {
     opacity: 1;
 }
 

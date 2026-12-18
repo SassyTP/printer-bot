@@ -118,7 +118,7 @@ Windows can have two print queues for one printer: one that the maker's driver i
 
 ### A test print says "Test print not sent"
 
-A test print that names printers takes only the printers that exist and are set up. "Test print not sent. Left out of the test print: 9 (there are only 3 printers)." means that none of the printers the request named can print, so nothing was printed and nothing counted against the 20 test prints a minute. Name printers by number (`2`), with commas (`2,5`), with ranges (`2,5,10-12`) or as `all`.
+A test print that names printers takes only the printers that exist and are set up. "Test print not sent. Left out of the test print: 9 (there are only 3 printers)." means that none of the printers the request named can print, so nothing was printed. Name printers by number (`2`), with commas (`2,5`), with ranges (`2,5,10-12`) or as `all`.
 
 ### The last line is clipped by the cutter
 

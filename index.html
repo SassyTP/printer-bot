@@ -8,33 +8,40 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; connect-src 'self' ws: wss:; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Printer Bot</title>
-    <link rel="icon" href="assets/logo.png?v=ca11aa98fe37" type="image/png">
+    <link rel="icon" href="assets/logo.png?v=4d659a47e705" type="image/png">
 
     <!-- The build tool rewrites the ?v= stamps. A changed file gets a new address, so a browser that caches hard still fetches it. -->
-    <link rel="stylesheet" href="css/router.css?v=ca11aa98fe37" />
+    <link rel="stylesheet" href="css/router.css?v=4d659a47e705" />
 </head>
 
 <body>
     <!-- A bar above the dock. js/router.js fills it in and shows it for a release that needs a new import in Streamer.bot (the link How to import, which opens
-         the guide in a new tab). -->
+         the guide in a new tab, and the button Show import code, which opens the panel with the import, its SHA-256 and a Copy button). -->
     <div id="router-banner" role="status" hidden>
         <p id="router-banner-text" class="router-banner-text"></p>
+        <section id="import-panel" class="router-import" aria-label="Import code" hidden>
+            <p id="import-status" class="router-import-line"></p>
+            <p id="import-compare" class="router-import-line" hidden>This SHA-256 is computed by this page. It shows that the code arrived whole. To check the code without trusting this web host, download <span id="import-compare-file"></span> from GitHub and compare. On GitHub: <a id="import-file-link" target="_blank" rel="noopener noreferrer"></a> and <a id="import-sum-link" target="_blank" rel="noopener noreferrer"></a>.</p>
+            <textarea id="import-code" class="router-import-code" rows="3" readonly spellcheck="false" aria-label="Import code" hidden></textarea>
+            <p id="import-copy-row" class="router-import-line" hidden><button type="button" id="import-copy-button">Copy</button> <span id="import-copied"></span></p>
+        </section>
         <div class="router-banner-buttons">
             <a id="banner-import-link" href="https://github.com/SassyTP/printer-bot/blob/master/UPDATING.md#a-later-change-to-the-import" target="_blank" rel="noopener noreferrer" hidden>How to import</a>
+            <button type="button" id="banner-code-button" aria-controls="import-panel" aria-expanded="false" hidden>Show import code</button>
             <button type="button" id="banner-hide-button">Hide</button>
         </div>
     </div>
 
     <!-- Shown while the router works and when it cannot go on. The dock page itself is added to the body by js/router.js. -->
     <main id="router-view" class="loading">
-        <img id="router-logo" class="router-logo" src="assets/logo.png?v=ca11aa98fe37" alt="" />
+        <img id="router-logo" class="router-logo" src="assets/logo.png?v=4d659a47e705" alt="" />
         <div id="router-title" class="router-title">Printer Bot</div>
         <p id="router-text" class="router-text" role="status">Loading…</p>
         <button type="button" id="retry-button" hidden>Retry</button>
     </main>
 
-    <script src="vendor/streamerbot-client.js?v=ca11aa98fe37"></script>
-    <script src="js/router.js?v=ca11aa98fe37"></script>
+    <script src="vendor/streamerbot-client.js?v=4d659a47e705"></script>
+    <script src="js/router.js?v=4d659a47e705"></script>
 </body>
 
 </html>

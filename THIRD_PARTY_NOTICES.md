@@ -25,7 +25,7 @@ The name **SassyTP** (the author's name in the import, the `SassyTP` data folder
 
 ## Web services contacted at run time
 
-The receipt page may contact only the hosts below. Both the page's own policy and the hidden Edge are limited to this list. The hosts are not part of this project, and their own terms apply. The guide [Privacy](PRIVACY.md#privacy-and-third-party-services) describes what is sent to them.
+The receipt page may contact only the hosts below. The page's own policy and the hidden Edge's name lookups for the page are limited to this list. The hosts are not part of this project, and their own terms apply. The guide [Privacy](PRIVACY.md#privacy-and-third-party-services) describes what is sent to them.
 
 | Host | What for |
 |---|---|
