@@ -5,12 +5,12 @@
   "latest": "3.3.0",
   "core": {
     "latest": "3.3.0",
-    "prerelease": "3.4.0-beta.4",
+    "prerelease": "3.4.0-beta.5",
     "selfUpdateSince": "2.4.0",
     "api": 1,
     "import": {
       "release": "2.5.0",
-      "prerelease": "3.4.0-beta.4"
+      "prerelease": "3.4.0-beta.5"
     }
   },
   "frontends": [
@@ -103,6 +103,11 @@
       "version": "3.4.0-beta.4",
       "page": "v/3.4.0-beta.4/index.html",
       "build": "6a947bb634f7"
+    },
+    {
+      "version": "3.4.0-beta.5",
+      "page": "v/3.4.0-beta.5/index.html",
+      "build": "37d60111ebcf"
     }
   ]
 }

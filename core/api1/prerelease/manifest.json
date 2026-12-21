@@ -3,20 +3,20 @@
   "kind": "printer-bot-core",
   "keyId": "865e387993085274",
   "loaderApi": 1,
-  "minLoaderRev": 6,
-  "version": "3.4.0-beta.4",
-  "built": "202612181441",
+  "minLoaderRev": 7,
+  "version": "3.4.0-beta.5",
+  "built": "202612212033",
   "minDock": "3.0.0",
   "install": true,
   "auto": false,
   "files": [
     {
-      "name": "core-3.4.0-beta.4.bin",
-      "size": 1328640,
-      "sha256": "3493b772129e76467dc5bec5a2fd9ebf164e57bce1c1d41529dca9582b9972eb"
+      "name": "core-3.4.0-beta.5.bin",
+      "size": 1411072,
+      "sha256": "da06a83dc9b24c350e366174587a59f9a717cd0864d20623cefdd101d981d817"
     }
   ],
-  "notes": "Printer Bot 3.4.0-beta.4 is a prerelease. It adds free-print tickets: issuers you choose give viewers free prints in chat, and viewers use them with a word such as !sticker. Receipts print faster, test prints are never skipped any more, and three security problems are fixed: a printer's queue could keep a CPU core busy, a Hype Train could count a Cheer twice, and the check of an event's type did not read what Streamer.bot sends. An internal security test of this version found more, and those fixes are in too. Updates and saves no longer fail when a virus scanner holds a file for a moment. This version needs one import from every older version: import import.prerelease.txt from https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt (it needs Streamer.bot 1.0.7 or newer). To use tickets, switch on the two Printer Bot commands in Streamer.bot after each import. Your settings stay.",
+  "notes": "Printer Bot 3.4.0-beta.5 is a prerelease. Bursts of receipts print faster: up to three receipts are drawn at the same time, the action returns as soon as a receipt is safely in the print queue, a slow printer no longer holds up your other printers, and the pictures of High Roller messages start loading early. The viewer picture on receipts is bigger, free-print kinds get a High Roller option, and a second copy of Printer Bot in Streamer.bot now sleeps until it is called. 3.4.0-beta.5 needs a new import: import import.prerelease.txt from https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt (it needs Streamer.bot 1.0.7 or newer). To use tickets, switch on the two Command Triggered triggers of the Printer Bot action in Streamer.bot after each import and keep the two Printer Bot commands on. Your settings stay.",
   "successor": null,
   "revokeKeys": []
 }
