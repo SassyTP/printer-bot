@@ -17,7 +17,7 @@ To test without spending paper, set **Output** to *Preview only* (in the dock, o
 ## LLM disclosure
 
 1. LLM Used: Yes
-2. LLM Disclosure Information: Claude Sonnet 5.5 was used in the creation of this code, with work specifically focused on documentation, as well as security and performance optimizations.
+2. LLM Disclosure Information: Anthropic's Claude (Sonnet and Opus) and OpenAI's Astra 6.3 were used in the creation of this code, including features, bug fixes, tests and documentation, as well as security and performance work.
 
 ## Features
 
@@ -127,7 +127,17 @@ The full list, with what each receipt shows, is in [What prints](PRINTER_OPERATI
 
 Installing takes two steps.
 
-1. **Import the code into Streamer.bot.** Open [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt), press Ctrl+A, then Ctrl+C. In Streamer.bot click **Import** (top bar), paste, and click **Import**. A new action called **Printer Bot** appears in a group called **SassyTP**.
+1. **Import the code into Streamer.bot.** First copy the import code.
+   * **With the button:** with the dock already added (step 2), press **Copy import code** in its **Set up Streamer.bot** card.
+   * **Without the button:** save [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt) into your Downloads folder (Ctrl+S in the browser) and run this in PowerShell:
+
+     ```powershell
+     Get-Content -Raw -LiteralPath "$HOME\Downloads\import.txt" | Set-Clipboard; Start-Sleep 2; (Get-Clipboard -Raw).Length
+     ```
+
+     It must print `741448`. If it prints another number, delete the saved file and save it again.
+
+   Then in Streamer.bot click **Import** (top bar), paste, and click **Import**. A new action called **Printer Bot** appears in a group called **SassyTP**.
 
    An import runs code inside Streamer.bot with your rights, so import only text from this repository.
 
@@ -160,7 +170,7 @@ Download this repository as a ZIP only if you [host your own dock](DOCK_SELECTIO
 | `import.sha256.txt` | the SHA-256 fingerprint of `import.txt`, for the optional check in [Troubleshooting](TROUBLESHOOTING.md#check-your-import-optional) |
 | `import.prerelease.txt`, `import.prerelease.sha256.txt` | the same two files for the prerelease (see [Prerelease versions](UPDATING.md#prerelease-versions)) |
 | `index.html`, `js/router.js`, `css/router.css`, `versions.json` | the launcher that asks the action for its version and opens the matching dock page, and the list of dock pages (with a hint about the newest program update and about versions that need a new import, which the launcher uses for the bar described in [A later change to the import](UPDATING.md#a-later-change-to-the-import)) |
-| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/`, `v/3.2.1/`, `v/3.3.0-beta.1/`, `v/3.3.0-beta.4/`, `v/3.3.0-beta.7/` and `v/3.3.0/`), one folder for each version, with its own receipt layout, signature and `version.json` |
+| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/`, `v/3.2.1/`, `v/3.3.0-beta.1/`, `v/3.3.0-beta.4/`, `v/3.3.0-beta.7/`, `v/3.3.0/`, `v/3.4.0-beta.1/`, `v/3.4.0-beta.4/`, `v/3.4.0-beta.5/` and `v/3.4.0-beta.6/`), one folder for each version, with its own receipt layout, signature and `version.json` |
 | `core/api1/manifest.json`, `core/api1/manifest.json.sig`, `core/api1/core-<version>.bin` | program updates for the dock's **Update** button: a signed list that names the newest program, its signature and the program itself (served by the dock's host) |
 | `core/api1/prerelease/` | the same three files for the prerelease, which Printer Bot reads only when you switch **Try prerelease versions** on |
 | `vendor/streamerbot-client.js`, `vendor/LICENSE-streamerbot-client.txt` | Streamer.bot's own client library for the dock (MIT licence, notice included) |

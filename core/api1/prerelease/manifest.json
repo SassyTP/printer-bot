@@ -3,20 +3,20 @@
   "kind": "printer-bot-core",
   "keyId": "865e387993085274",
   "loaderApi": 1,
-  "minLoaderRev": 7,
-  "version": "3.4.0-beta.5",
-  "built": "202612212033",
+  "minLoaderRev": 8,
+  "version": "3.4.0-beta.6",
+  "built": "202612222145",
   "minDock": "3.0.0",
   "install": true,
   "auto": false,
   "files": [
     {
-      "name": "core-3.4.0-beta.5.bin",
-      "size": 1411072,
-      "sha256": "da06a83dc9b24c350e366174587a59f9a717cd0864d20623cefdd101d981d817"
+      "name": "core-3.4.0-beta.6.bin",
+      "size": 1455104,
+      "sha256": "78a600b7a2fce627d8f1f90b3266827b541b0fee831b0adb1bda1f3259f9e49c"
     }
   ],
-  "notes": "Printer Bot 3.4.0-beta.5 is a prerelease. Bursts of receipts print faster: up to three receipts are drawn at the same time, the action returns as soon as a receipt is safely in the print queue, a slow printer no longer holds up your other printers, and the pictures of High Roller messages start loading early. The viewer picture on receipts is bigger, free-print kinds get a High Roller option, and a second copy of Printer Bot in Streamer.bot now sleeps until it is called. 3.4.0-beta.5 needs a new import: import import.prerelease.txt from https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt (it needs Streamer.bot 1.0.7 or newer). To use tickets, switch on the two Command Triggered triggers of the Printer Bot action in Streamer.bot after each import and keep the two Printer Bot commands on. Your settings stay.",
+  "notes": "Printer Bot 3.4.0-beta.6 is a prerelease. It puts one Printer row on every printer card, gives each kind of free print its own paper size, lets you fold the Rules section and shows the tape size that a sticker printer on Wi-Fi reports. It fixes faults in receipts, word rules, the print queue, the dock and Hype Trains. Hype Trains print where your rules send them. 3.4.0-beta.6 needs a new import. The code is in import.prerelease.txt at https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt (it needs Streamer.bot 1.0.7 or newer). To use tickets, switch tickets on in the dock, that is all. Printer Bot then switches on what it needs in Streamer.bot. Your settings stay.",
   "successor": null,
   "revokeKeys": []
 }

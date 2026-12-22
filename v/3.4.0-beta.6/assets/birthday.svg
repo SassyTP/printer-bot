@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640">
+  <!-- 3.3.0-beta.7: the birthday background of the dock (css/dock.css, body.birthday): balloons, the words and a cake, drawn faint behind the cards -->
+  <g opacity="0.6">
+    <g fill="none" stroke="#9a9a9a" stroke-width="1.5">
+      <path d="M70 186 C 60 215, 84 240, 70 275"/>
+      <path d="M128 136 C 120 170, 140 195, 128 235"/>
+      <path d="M272 136 C 280 170, 260 195, 272 235"/>
+      <path d="M330 186 C 340 215, 316 240, 330 275"/>
+    </g>
+    <ellipse cx="70" cy="134" rx="38" ry="48" fill="#e74c3c"/>
+    <path d="M64 180 L76 180 L70 188 Z" fill="#e74c3c"/>
+    <ellipse cx="58" cy="116" rx="8" ry="14" fill="#ffffff" opacity="0.35"/>
+    <ellipse cx="128" cy="84" rx="38" ry="48" fill="#3498db"/>
+    <path d="M122 130 L134 130 L128 138 Z" fill="#3498db"/>
+    <ellipse cx="116" cy="66" rx="8" ry="14" fill="#ffffff" opacity="0.35"/>
+    <ellipse cx="272" cy="84" rx="38" ry="48" fill="#9b59b6"/>
+    <path d="M266 130 L278 130 L272 138 Z" fill="#9b59b6"/>
+    <ellipse cx="260" cy="66" rx="8" ry="14" fill="#ffffff" opacity="0.35"/>
+    <ellipse cx="330" cy="134" rx="38" ry="48" fill="#f1c40f"/>
+    <path d="M324 180 L336 180 L330 188 Z" fill="#f1c40f"/>
+    <ellipse cx="318" cy="116" rx="8" ry="14" fill="#ffffff" opacity="0.35"/>
+
+    <text x="200" y="330" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="44" font-weight="700" fill="#f7c948">Happy Birthday</text>
+    <text x="200" y="390" text-anchor="middle" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="50" font-weight="700" fill="#ff6fb5">Uwoslab!</text>
+
+    <ellipse cx="200" cy="604" rx="132" ry="13" fill="#d9d9d9"/>
+    <rect x="95" y="512" width="210" height="88" rx="10" fill="#8e5a3c"/>
+    <path d="M95 528 Q 112 548 130 528 Q 147 548 165 528 Q 182 548 200 528 Q 217 548 235 528 Q 252 548 270 528 Q 287 548 305 528 L 305 522 Q 305 512 295 512 L 105 512 Q 95 512 95 522 Z" fill="#fff4e6"/>
+    <rect x="130" y="446" width="140" height="70" rx="10" fill="#f8a5c2"/>
+    <path d="M130 462 Q 147 480 165 462 Q 182 480 200 462 Q 217 480 235 462 Q 252 480 270 462 L 270 456 Q 270 446 260 446 L 140 446 Q 130 446 130 456 Z" fill="#fff4e6"/>
+    <g fill="#ffffff" opacity="0.8">
+      <circle cx="120" cy="566" r="3"/><circle cx="160" cy="580" r="3"/><circle cx="205" cy="562" r="3"/><circle cx="248" cy="582" r="3"/><circle cx="285" cy="564" r="3"/>
+      <circle cx="152" cy="496" r="3"/><circle cx="198" cy="504" r="3"/><circle cx="242" cy="494" r="3"/>
+    </g>
+    <rect x="166" y="408" width="10" height="40" rx="2" fill="#74b9ff"/>
+    <rect x="195" y="402" width="10" height="46" rx="2" fill="#55efc4"/>
+    <rect x="224" y="408" width="10" height="40" rx="2" fill="#ffeaa7"/>
+    <path d="M171 392 Q 163 402 171 408 Q 179 402 171 392 Z" fill="#ffb703"/>
+    <path d="M200 386 Q 192 396 200 402 Q 208 396 200 386 Z" fill="#ffb703"/>
+    <path d="M229 392 Q 221 402 229 408 Q 237 402 229 392 Z" fill="#ffb703"/>
+  </g>
+</svg>

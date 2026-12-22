@@ -37,8 +37,8 @@ Printer Bot versions older than 3.0.0 are no longer supported, and the dock page
 
 1. Copy the import code as in step 1 of [Install](README.md#install).
 2. In Streamer.bot, delete the old **Printer Bot** action.
-3. Import the new code as in step 1. An import creates the triggers again, so switch **Channel Reward** on again if you use it. From 3.4.0-beta.1 the two triggers of a Kick helper (`[Kick.bot] Raid` and `[Kick.bot] Kicks gifted`) come switched off as well: switch them on again if you use one, with the WebSocket server locked (see [Printer Operation](PRINTER_OPERATION.md)).
-4. Reload the dock.
+3. Import the new code as in step 1. Streamer.bot asks you to confirm up to three times: click **Yes** to import the custom C# code, **Yes** to overwrite what is already there, and **Ok** if it says that the imported commands will be set to disabled (Printer Bot switches its commands on after the restart while tickets are on). An import creates the triggers again, so switch **Channel Reward** on again if you use it. From 3.4.0-beta.1 the two triggers of a Kick helper (`[Kick.bot] Raid` and `[Kick.bot] Kicks gifted`) come switched off as well: switch them on again if you use one, with the WebSocket server locked (see [Printer Operation](PRINTER_OPERATION.md)).
+4. Restart Streamer.bot, then reload the dock.
 
 Your settings stay in their own folder, and settings from 2.x load as printer 1 with no rules. If you host your own dock, upload its files again too (see [Dock Selection](DOCK_SELECTION.md)). Until you import, the dock shows the bar described under [A later change to the import](#a-later-change-to-the-import).
 
@@ -87,6 +87,8 @@ Both buttons work while a downloaded version runs. The card says "Switching vers
 
 From 3.4.0-beta.1 the dock carries a session key with every button that changes something (see SECURITY.md). A version from before 3.4.0-beta.1 cannot check it. While such a version runs (after you went back to one), **Update**, **Go back to the previous version** and **Use the built-in version** are turned away, the card says "This older version cannot check the dock. Restart Streamer.bot to leave it, then update from here.", and the Streamer.bot log says the same. Restart Streamer.bot: it starts the built-in version, which is newer, and the buttons work again.
 
+When you import 3.4.0-beta.5 again after 3.4.0-beta.6, it sets **Printer Bot: use free prints** to just `!thermal`, `!letter`, `!4x6` and `!sticker`, so the chat words for kinds of free print you added in the dock stop working until you add those words to the command by hand in Streamer.bot.
+
 ## Settings in the Updates card
 
 | Setting | What it does |
@@ -103,10 +105,25 @@ Most updates arrive through the dock. Some versions change something that only a
 
 **How to import.** The steps are the same for every such version.
 
-1. Open the import code of the current version, press Ctrl+A, then Ctrl+C. For a release it is [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt). For a prerelease it is [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt).
-2. In Streamer.bot, delete the old **Printer Bot** action.
-3. Click **Import**, paste and click **Import**. An import creates the triggers again, so switch **Channel Reward** on again if you use it (from 3.4.0-beta.1 also the two `[Kick.bot]` triggers, if you use a Kick helper, with the WebSocket server locked), and redo any other change you made to the triggers of the Printer Bot action.
-4. Reload the dock.
+1. Copy the import code.
+   * **With the button:** press **Show import code** in the bar at the top of the dock, then **Copy**. The bar names the version that you get.
+   * **Without the button:** save [import.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/master/import.txt) (release) or [import.prerelease.txt](https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt) (prerelease) into your Downloads folder (Ctrl+S in the browser) and run the line for that file in PowerShell.
+
+     Release. It must print `741448`:
+
+     ```powershell
+     Get-Content -Raw -LiteralPath "$HOME\Downloads\import.txt" | Set-Clipboard; Start-Sleep 2; (Get-Clipboard -Raw).Length
+     ```
+
+     Prerelease. It must print `1310336`:
+
+     ```powershell
+     Get-Content -Raw -LiteralPath "$HOME\Downloads\import.prerelease.txt" | Set-Clipboard; Start-Sleep 2; (Get-Clipboard -Raw).Length
+     ```
+
+     If it prints another number, delete the saved file and save it again.
+2. In Streamer.bot click **Import**, paste and click **Import**. Streamer.bot asks you to confirm up to three times: click **Yes** to import the custom C# code, **Yes** to overwrite what is already there, and **Ok** if it says that the imported commands will be set to disabled (Printer Bot switches its commands on after the restart while tickets are on). You do not need to delete anything. An import creates the triggers again, so switch **Channel Reward** on again if you use it (from 3.4.0-beta.1 also the two `[Kick.bot]` triggers, if you use a Kick helper, with the WebSocket server locked), and redo any other change you made to the triggers of the Printer Bot action.
+3. Restart Streamer.bot, then reload the dock.
 
 Your settings stay in their own folder. If you host your own dock, upload its files again too (see [Dock Selection](DOCK_SELECTION.md)).
 
@@ -116,7 +133,7 @@ The Update button does not replace the import. An import carries three things th
 
 **The Updates card.** A loader that is too old for the new program also shows in the Updates card. It says "This Printer Bot needs a one-time re-import to update." or, when your updates still work, "A newer updater needs a one-time re-import. Your settings stay."
 
-**Versions that needed an import.** The prerelease 3.4.0-beta.1 needs one, and its import needs Streamer.bot 1.0.7 or newer. Its updater is revision 4, which no longer takes a dock command that arrives with an event (a security fix), and an older updater does not install it. Its import also carries the triggers of the new events (see [What prints](PRINTER_OPERATION.md#what-prints)): the paid ones arrive switched on and the free ones switched off. Before it, the last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3 or newer).
+**Versions that needed an import.** The prereleases 3.4.0-beta.1, 3.4.0-beta.4, 3.4.0-beta.5 and 3.4.0-beta.6 each need one. The import of 3.4.0-beta.1 needs Streamer.bot 1.0.7 or newer. Its updater is revision 4, which no longer takes a dock command that arrives with an event (a security fix), and an older updater does not install it. Its import also carries the triggers of the new events (see [What prints](PRINTER_OPERATION.md#what-prints)): the paid ones arrive switched on and the free ones switched off. Before 3.4.0-beta.1, the last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3 or newer).
 
 ## The dock follows your version
 
@@ -142,7 +159,7 @@ This happens on a dock you host yourself. Printer Bot keeps its current layout. 
 
 ### The bar "Printer Bot <version> needs a new import in Streamer.bot" shows above the dock
 
-Your Printer Bot is older than the newest version that changed the import, and a program update cannot bring what that version needs. Follow the steps in [A later change to the import](#a-later-change-to-the-import), which the link **How to import** in the bar opens: delete the old Printer Bot action in Streamer.bot, import the current code, switch Channel Reward on again if you use it and reload the dock. Your settings stay. **Hide** keeps the bar away for that version, and your current version keeps working either way.
+Your Printer Bot is older than the newest version that changed the import, and a program update cannot bring what that version needs. Follow the steps in [A later change to the import](#a-later-change-to-the-import), which the link **How to import** in the bar opens: import the current code (answer **Yes** when Streamer.bot asks whether to overwrite), switch Channel Reward on again if you use it, restart Streamer.bot and reload the dock. Your settings stay. **Hide** keeps the bar away for that version, and your current version keeps working either way.
 
 ### The switch "Try prerelease versions" is greyed out
 
