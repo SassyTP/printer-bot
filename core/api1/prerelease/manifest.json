@@ -3,20 +3,20 @@
   "kind": "printer-bot-core",
   "keyId": "865e387993085274",
   "loaderApi": 1,
-  "minLoaderRev": 8,
-  "version": "3.4.0-beta.6",
-  "built": "202612222145",
+  "minLoaderRev": 9,
+  "version": "3.4.0-beta.7",
+  "built": "202612291622",
   "minDock": "3.0.0",
   "install": true,
   "auto": false,
   "files": [
     {
-      "name": "core-3.4.0-beta.6.bin",
-      "size": 1455104,
-      "sha256": "78a600b7a2fce627d8f1f90b3266827b541b0fee831b0adb1bda1f3259f9e49c"
+      "name": "core-3.4.0-beta.7.bin",
+      "size": 1668096,
+      "sha256": "b8dbf1dbea7e31253e9737737f7547d795e7221ae0ad15ca13e538a44ba297bb"
     }
   ],
-  "notes": "Printer Bot 3.4.0-beta.6 is a prerelease. It puts one Printer row on every printer card, gives each kind of free print its own paper size, lets you fold the Rules section and shows the tape size that a sticker printer on Wi-Fi reports. It fixes faults in receipts, word rules, the print queue, the dock and Hype Trains. Hype Trains print where your rules send them. 3.4.0-beta.6 needs a new import. The code is in import.prerelease.txt at https://raw.githubusercontent.com/SassyTP/printer-bot/beta/import.prerelease.txt (it needs Streamer.bot 1.0.7 or newer). To use tickets, switch tickets on in the dock, that is all. Printer Bot then switches on what it needs in Streamer.bot. Your settings stay.",
+  "notes": "Printer Bot 3.4.0-beta.7 is a prerelease. Import the new action once in Streamer.bot 1.0.7 or newer, restart Streamer.bot and reload the dock. Check for updater revision 9. Let waiting receipts finish first if possible. If you renamed !giveprint in Streamer.bot, enter your word once under Word to give tickets. It stays in Printer Bot through later imports. Leave it blank to use !giveprint. Receipt logo adds your PNG or JPEG beside the platform icon on rolls and Letter pages. Save settings includes the pictures. Optional Rongta RP332 upload replaces every stored logo. Back up the originals before confirming. Keep both files if the dock names a separate logos file. For long VC-500W stickers, try Full, push out. The dock fits narrow OBS panels and shows ticket counts with the list closed. This update also fixes queue recovery, printer selection and ticket handling.",
   "successor": null,
   "revokeKeys": []
 }

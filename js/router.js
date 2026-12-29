@@ -48,7 +48,7 @@
 
 // The number of this router. A larger "router" number in versions.json makes this page reload itself once at ./?r=<number>,
 // which is a new address, so an old cached index.html and router.js are replaced. The build tool keeps the two numbers in step.
-const ROUTER_BUILD = 7;
+const ROUTER_BUILD = 8;
 
 const MANIFEST_TIMEOUT_MS = 8000;      // fetching versions.json
 const CONNECT_TIMEOUT_MS = 3000;       // connecting to Streamer.bot, up to and including its greeting
@@ -575,10 +575,11 @@ async function LoadImportCode(file) {
 // SCREEN  //
 /////////////
 
-let current = null;              // { entry, frame, startedAt, reported } while a dock page is shown or loading. reported is the version its last message named.
+let current = null;              // { entry, frame, startedAt, reported, fallback } while a dock page is shown or loading. reported is the version its last message named.
 let currentManifest = null;
 let runId = 0, retryTimer = null, revealTimer = null, titleObserver = null;
-let switches = 0, updateSwitches = 0, fellBack = false, failedPage = '';
+let switches = 0, updateSwitches = 0;
+const frameFailures = new Map(); // One fresh attempt after a live report confirms the page. A second failure leaves the working fallback alone.
 let backendVersion = null;       // the version of the action when the router knows it from a live answer (the probe or a dock message), else null
 let backendPrerelease = false;   // did the status of the probe say that the person switched on Try prerelease versions? A dock message does not change it
 let noticeTarget = '';           // the version the notice about a new import on screen is about ('' when that notice is not on screen)
@@ -756,11 +757,12 @@ function FrameAddress(entry) {
     if (url.origin !== location.origin || !url.pathname.startsWith(BASE.pathname)) return '';
     url.search = '';
     url.searchParams.set('b', entry.build);
+    if (frameFailures.has(entry.page)) url.searchParams.set('t', String(Date.now())); // avoid a cached error page on retry
     for (const [key, value] of new URLSearchParams(location.search)) if (!DROPPED_PARAMS.has(key)) url.searchParams.append(key, value);
     return url.href;
 }
 
-function ShowFrame(entry, why) {
+function ShowFrame(entry, why, fallback = false) {
     RemoveFrame();
     const src = FrameAddress(entry);
     if (!src) { Fail('The dock page address is not valid.', false); return; }
@@ -773,7 +775,7 @@ function ShowFrame(entry, why) {
     frame.className = 'dock-frame';
     frame.addEventListener('load', () => OnFrameLoad(frame, entry));
     frame.src = src;
-    current = { entry, frame, startedAt: Date.now(), reported: null };
+    current = { entry, frame, startedAt: Date.now(), reported: null, fallback };
     document.body.append(frame);
     revealTimer = setTimeout(() => CheckSlowFrame(frame), REVEAL_MS);
 }
@@ -795,33 +797,40 @@ function FrameHasPage(frame) {
 }
 
 // The load event of a frame comes after its last file. A dock page that has arrived but waits for a slow file is shown after REVEAL_MS anyway.
-// A frame that has no page yet keeps the loading text and is looked at again every second. When LOAD_LIMIT_MS have passed the router gives up and offers Retry.
+// A frame that has no page yet keeps the loading text and is looked at again every second until LOAD_LIMIT_MS.
 function CheckSlowFrame(frame) {
     if (!current || current.frame !== frame) return;
     if (FrameHasPage(frame)) { Reveal(frame); return; }
-    if (Date.now() - current.startedAt >= LOAD_LIMIT_MS) { Fail(FRAME_FAILED, false); return; }
+    if (Date.now() - current.startedAt >= LOAD_LIMIT_MS) { FrameFailed(current.entry); return; }
     revealTimer = setTimeout(() => CheckSlowFrame(frame), REVEAL_POLL_MS);
 }
 
+// Router 8: try one older page, as close as possible to the selected version. A release stays on the release train.
+// A broken fallback ends at Retry instead of walking the whole manifest. The manifest is normalized oldest first.
+function FrameFailed(entry) {
+    frameFailures.set(entry.page, (frameFailures.get(entry.page) || 0) + 1);
+    if (!current.fallback && currentManifest) {
+        const pages = currentManifest.frontends;
+        for (let i = pages.length - 1; i >= 0; i--) {
+            const older = pages[i];
+            if (CompareVersionTexts(older.version, entry.version) >= 0 || frameFailures.has(older.page)) continue;
+            if (!IsPrerelease(entry.version) && IsPrerelease(older.version)) continue;
+            console.warn(`[Printer Bot router] ${entry.page} is not a dock page. Trying ${older.page} instead. A web host that forbids framing (X-Frame-Options or frame-ancestors) causes this too.`);
+            ShowFrame(older, 'the selected page could not be loaded', true);
+            return;
+        }
+    }
+    Fail(FRAME_FAILED, false);
+}
+
 // A page that loaded but has no element with the id dock-wrapper is not a dock (a 404 page, a broken folder).
-// The oldest dock page is tried instead, once. Every dock page reports the backend version after its first status, and the report would send the frame
-// straight back to the page that failed, so that page is not chosen again in this run (failedPage).
 function OnFrameLoad(frame, entry) {
     if (!current || current.frame !== frame) return;
     let doc = null;
     try { doc = frame.contentDocument; } catch (e) { }
     if (doc && doc.URL === 'about:blank') return;
-    if (!doc || !doc.getElementById('dock-wrapper')) {
-        const oldest = currentManifest && currentManifest.frontends[0];
-        if (!fellBack && oldest && oldest.page !== entry.page) {
-            fellBack = true;
-            failedPage = entry.page;
-            console.warn(`[Printer Bot router] ${entry.page} is not a dock page. Trying ${oldest.page} instead. A web host that forbids framing (X-Frame-Options or frame-ancestors) causes this too.`);
-            ShowFrame(oldest, 'the first page was not a dock');
-        }
-        else Fail(FRAME_FAILED, false);
-        return;
-    }
+    if (!doc || !doc.getElementById('dock-wrapper')) { FrameFailed(entry); return; }
+    frameFailures.delete(entry.page);
     Reveal(frame);
     FollowTitle(doc);
 }
@@ -850,7 +859,7 @@ window.addEventListener('message', (event) => {
     RefreshBanner();
     const next = currentManifest && PickFrontend(currentManifest, version);
     if (!next || next.page === current.entry.page) return;
-    if (failedPage && next.page === failedPage) return;      // this page did not load in this run: do not go back to it
+    if (frameFailures.get(next.page) >= 2) return;
     if (later ? updateSwitches >= MAX_UPDATE_SWITCHES : switches >= MAX_SWITCHES) {
         console.warn(`[Printer Bot router] The dock reported backend ${version}. The frame was already swapped ${later ? updateSwitches : switches} times, so it stays.`);
         return;
@@ -866,8 +875,7 @@ async function Start(quiet) {
     RemoveFrame();
     switches = 0;
     updateSwitches = 0;
-    fellBack = false;
-    failedPage = '';
+    frameFailures.clear();
     backendVersion = null;
     backendPrerelease = false;
     RefreshBanner();

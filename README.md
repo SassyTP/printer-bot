@@ -12,6 +12,8 @@ For each event it draws the receipt in a hidden Microsoft Edge window, turns it 
 - a **Brother MFC-L3780CDW**, on Letter pages (8.5 x 11 in) and 4 x 6 in cards
 - a **Brother VC-500W** sticker printer
 
+In 3.4.0-beta.7 you can [use existing RP332 logo pairs](PRINTER_OPERATION.md#rongta-stored-logos) without a local picture or an upload. **Uploading replaces every logo stored in the printer.** The direct USB upload still needs a hardware test.
+
 To test without spending paper, set **Output** to *Preview only* (in the dock, or see *Without the dock*).
 
 ## LLM disclosure
@@ -22,6 +24,8 @@ To test without spending paper, set **Output** to *Preview only* (in the dock, o
 ## Features
 
 The newest release is **3.3.0**. Printer Bot 3.0.0 and newer update from the **Updates** card in the dock, with no new import ([Updating](UPDATING.md#update-from-the-dock)). Versions older than 3.0.0 are no longer supported: install 3.3.0 from the Updates card if it offers it, or [import it once](UPDATING.md#from-a-version-older-than-300). What changed in each version is in the [release notes](https://github.com/SassyTP/printer-bot/releases).
+
+**Trying 3.4.0-beta.7?** [Import the new action once](UPDATING.md#a-later-change-to-the-import), even from beta.6. The dock adapts to narrow OBS panels. You can add a [receipt logo](PRINTER_OPERATION.md#receipt-logo), select **Full, push out** for a [VC-500W](PRINTER_OPERATION.md#brother-vc-500w-sticker-printer) and choose the word issuers use to [give free-print tickets](PRINTER_OPERATION.md#free-print-tickets).
 
 ### Printers and paper
 
@@ -170,7 +174,7 @@ Download this repository as a ZIP only if you [host your own dock](DOCK_SELECTIO
 | `import.sha256.txt` | the SHA-256 fingerprint of `import.txt`, for the optional check in [Troubleshooting](TROUBLESHOOTING.md#check-your-import-optional) |
 | `import.prerelease.txt`, `import.prerelease.sha256.txt` | the same two files for the prerelease (see [Prerelease versions](UPDATING.md#prerelease-versions)) |
 | `index.html`, `js/router.js`, `css/router.css`, `versions.json` | the launcher that asks the action for its version and opens the matching dock page, and the list of dock pages (with a hint about the newest program update and about versions that need a new import, which the launcher uses for the bar described in [A later change to the import](UPDATING.md#a-later-change-to-the-import)) |
-| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/`, `v/3.2.1/`, `v/3.3.0-beta.1/`, `v/3.3.0-beta.4/`, `v/3.3.0-beta.7/`, `v/3.3.0/`, `v/3.4.0-beta.1/`, `v/3.4.0-beta.4/`, `v/3.4.0-beta.5/` and `v/3.4.0-beta.6/`), one folder for each version, with its own receipt layout, signature and `version.json` |
+| `v/` | the dock pages for Printer Bot 3.0.0 and later (`v/3.0.0/`, `v/3.2.0-beta.1/` to `v/3.2.0-beta.9/`, `v/3.2.0/`, `v/3.2.1/`, `v/3.3.0-beta.1/`, `v/3.3.0-beta.4/`, `v/3.3.0-beta.7/`, `v/3.3.0/`, `v/3.4.0-beta.1/`, `v/3.4.0-beta.4/`, `v/3.4.0-beta.5/`, `v/3.4.0-beta.6/` and `v/3.4.0-beta.7/`), one folder for each version, with its own receipt layout, signature and `version.json` |
 | `core/api1/manifest.json`, `core/api1/manifest.json.sig`, `core/api1/core-<version>.bin` | program updates for the dock's **Update** button: a signed list that names the newest program, its signature and the program itself (served by the dock's host) |
 | `core/api1/prerelease/` | the same three files for the prerelease, which Printer Bot reads only when you switch **Try prerelease versions** on |
 | `vendor/streamerbot-client.js`, `vendor/LICENSE-streamerbot-client.txt` | Streamer.bot's own client library for the dock (MIT licence, notice included) |

@@ -49,7 +49,7 @@ The switch **Install updates automatically** in the Updates card is off by defau
 - **Download updates (layouts and program updates)** in the Updates card is on.
 - It found a newer update that the author signed. The author can mark an update so that it always needs your click, and then it is never installed automatically.
 - The update is a release. A prerelease is never installed automatically (see [Prerelease versions](#prerelease-versions)).
-- No event and no dock command reached Printer Bot for at least two minutes (the buttons of the Updates card do not count).
+- Printer Bot has been idle for at least two minutes. The buttons on the Updates card and unrelated chat commands leave that timer alone.
 - Nothing was installed or tried in the last 24 hours.
 - You did not go back from that version or pick the built-in version.
 - Printer Bot did not pause that version after a failed start or two crashes in a row.
@@ -115,7 +115,7 @@ Most updates arrive through the dock. Some versions change something that only a
      Get-Content -Raw -LiteralPath "$HOME\Downloads\import.txt" | Set-Clipboard; Start-Sleep 2; (Get-Clipboard -Raw).Length
      ```
 
-     Prerelease. It must print `1310336`:
+     Prerelease. It must print `1511576`:
 
      ```powershell
      Get-Content -Raw -LiteralPath "$HOME\Downloads\import.prerelease.txt" | Set-Clipboard; Start-Sleep 2; (Get-Clipboard -Raw).Length
@@ -133,7 +133,11 @@ The Update button does not replace the import. An import carries three things th
 
 **The Updates card.** A loader that is too old for the new program also shows in the Updates card. It says "This Printer Bot needs a one-time re-import to update." or, when your updates still work, "A newer updater needs a one-time re-import. Your settings stay."
 
-**Versions that needed an import.** The prereleases 3.4.0-beta.1, 3.4.0-beta.4, 3.4.0-beta.5 and 3.4.0-beta.6 each need one. The import of 3.4.0-beta.1 needs Streamer.bot 1.0.7 or newer. Its updater is revision 4, which no longer takes a dock command that arrives with an event (a security fix), and an older updater does not install it. Its import also carries the triggers of the new events (see [What prints](PRINTER_OPERATION.md#what-prints)): the paid ones arrive switched on and the free ones switched off. Before 3.4.0-beta.1, the last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3 or newer).
+**3.4.0-beta.7 needs a new import**, even from beta.6. It brings updater revision 9 for ticket command synchronization and version recovery. If you renamed `!giveprint` in Streamer.bot, write down your word before importing. After restarting Streamer.bot, reload the dock and check **Updates → Updater** for revision 9. Enter your word once under [Free-print tickets](PRINTER_OPERATION.md#free-print-tickets) → **Word to give tickets**. Leave both imported commands as they are. The dock keeps your word through later imports.
+
+**Rongta RP332.** Earlier beta uploads linked to a local picture still work. You don't need to upload again. To use the [existing slots](PRINTER_OPERATION.md#rongta-stored-logos) independently, uncheck **Use Rongta stored logos**, check it again and turn on **Receipt logo**. This leaves printer memory intact.
+
+**Earlier versions that needed an import.** The prereleases 3.4.0-beta.1, 3.4.0-beta.4, 3.4.0-beta.5 and 3.4.0-beta.6 each need one. The import of 3.4.0-beta.1 needs Streamer.bot 1.0.7 or newer. Its updater is revision 4, which no longer takes a dock command that arrives with an event (a security fix), and an older updater does not install it. Its import also carries the triggers of the new events (see [What prints](PRINTER_OPERATION.md#what-prints)): the paid ones arrive switched on and the free ones switched off. Before 3.4.0-beta.1, the last one was 2.5.0, which added the Hype Train triggers. 3.0.0 to 3.3.0 need no new import from an import of 2.5.0 or newer. The switch **Try prerelease versions** needs the updater of an import from 3.0.0 on (revision 3 or newer).
 
 ## The dock follows your version
 

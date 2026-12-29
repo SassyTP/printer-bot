@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "router": 7,
+  "router": 8,
   "actionId": "bdc70b66-6b06-d5ee-54a4-7030d080b8b5",
   "latest": "3.3.0",
   "core": {
     "latest": "3.3.0",
-    "prerelease": "3.4.0-beta.6",
+    "prerelease": "3.4.0-beta.7",
     "selfUpdateSince": "2.4.0",
     "api": 1,
     "import": {
       "release": "2.5.0",
-      "prerelease": "3.4.0-beta.6"
+      "prerelease": "3.4.0-beta.7"
     }
   },
   "frontends": [
@@ -113,6 +113,11 @@
       "version": "3.4.0-beta.6",
       "page": "v/3.4.0-beta.6/index.html",
       "build": "541ce3950f9e"
+    },
+    {
+      "version": "3.4.0-beta.7",
+      "page": "v/3.4.0-beta.7/index.html",
+      "build": "ee586cd4e273"
     }
   ]
 }

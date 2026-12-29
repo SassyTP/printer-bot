@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- 3.3.0-beta.7: the confetti of the birthday background (css/dock.css, body.birthday), repeated across the dock -->
+  <g opacity="0.45">
+    <rect x="12" y="14" width="10" height="5" fill="#e74c3c" transform="rotate(25 17 16)"/>
+    <rect x="58" y="8" width="9" height="5" fill="#f1c40f" transform="rotate(-30 62 10)"/>
+    <circle cx="104" cy="20" r="3" fill="#3498db"/>
+    <rect x="136" y="30" width="10" height="5" fill="#2ecc71" transform="rotate(60 141 32)"/>
+    <circle cx="30" cy="58" r="3" fill="#ff6fb5"/>
+    <rect x="78" y="52" width="10" height="5" fill="#9b59b6" transform="rotate(15 83 54)"/>
+    <rect x="118" y="74" width="9" height="5" fill="#e67e22" transform="rotate(-50 122 76)"/>
+    <circle cx="150" cy="96" r="3" fill="#f1c40f"/>
+    <rect x="8" y="100" width="10" height="5" fill="#3498db" transform="rotate(-20 13 102)"/>
+    <circle cx="56" cy="112" r="3" fill="#2ecc71"/>
+    <rect x="94" y="120" width="10" height="5" fill="#ff6fb5" transform="rotate(40 99 122)"/>
+    <rect x="34" y="144" width="9" height="5" fill="#f1c40f" transform="rotate(70 38 146)"/>
+    <circle cx="128" cy="146" r="3" fill="#e74c3c"/>
+  </g>
+</svg>
